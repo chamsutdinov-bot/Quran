@@ -171,9 +171,9 @@ ios:["اضغط «مشاركة» في Safari (إن لم يظهر، اضغط «•
 and:["اضغط «⋮» في الأعلى","اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»","اضغط «تثبيت»"],and_note:"إذا لم تظهر هذه الخيارات، افتح الرابط في Chrome.",and_btn:"تثبيت",ins_ok:"فهمت"}};
 const detLang=()=>{const l=((navigator.languages&&navigator.languages[0])||navigator.language||"ru").slice(0,2).toLowerCase();return l==="ar"?"ar":["ru","uk","be","kk","ky","uz","tg","az","tt"].includes(l)?"ru":"en"};
 const lang=()=>I[st.lang]?st.lang:detLang();
-const t=(k,...a)=>{let s=I[lang()][k];if(s==null)s=I.ru[k];return typeof s==="function"?s(...a):s};
+const tx=(k,...a)=>{let s=I[lang()][k];if(s==null)s=I.ru[k];return typeof s==="function"?s(...a):s};
 const nmL=n=>{const l=lang();return l==="en"?NE[n-1]:l==="ar"?AR[n-1]:SN[n-1]};
-const cityL=nm=>{if(nm==="Моё местоположение")return(st.loc.place&&st.loc.place[lang()])||t("myloc");const i=CITIES.findIndex(c=>c[0]===nm),l=lang();return i>=0&&CTL[l]?CTL[l][i]:nm};
+const cityL=nm=>{if(nm==="Моё местоположение")return(st.loc.place&&st.loc.place[lang()])||tx("myloc");const i=CITIES.findIndex(c=>c[0]===nm),l=lang();return i>=0&&CTL[l]?CTL[l][i]:nm};
 let st={n:1,fs:32,bg:"#f6efe0",mark:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem("qr")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("qr",JSON.stringify(st))}catch(e){}};
@@ -184,18 +184,18 @@ const keys=()=>Object.keys(Q).map(Number).sort((a,b)=>a-b);
 const JZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 const JN=["الم","سيقول","تلك الرسل","لن تنالوا","والمحصنات","لا يحب الله","وإذا سمعوا","ولو أننا","قال الملأ","واعلموا","يعتذرون","وما من دابة","وما أبرئ","ربما","سبحان الذي","قال ألم","اقترب","قد أفلح","وقال الذين","أمن خلق","اتل ما أوحي","ومن يقنت","وما لي","فمن أظلم","إليه يرد","حم","قال فما خطبكم","قد سمع","تبارك","عم"];
 const juzOf=(n,k)=>{let j=0;for(let i=0;i<JZ.length;i++){const[s,v]=JZ[i];if(s<n||(s===n&&v<=k+1))j=i;else break}return j+1};
-const jzDiv=(n,k)=>{const i=JZ.findIndex(([s,v])=>s===n&&v===k+1);if(i<1)return "";return `<div class="jz"><span class="jt"><small>${t("juzEnd",i)}</small><b>${t("juz",i+1)}</b><em lang="ar">${JN[i]}</em></span></div>`}; const juzTxt=(n,k)=>{const j=juzOf(n,k);return t("juz",j)+" · "+JN[j-1]};
+const jzDiv=(n,k)=>{const i=JZ.findIndex(([s,v])=>s===n&&v===k+1);if(i<1)return "";return `<div class="jz"><span class="jt"><small>${tx("juzEnd",i)}</small><b>${tx("juz",i+1)}</b><em lang="ar">${JN[i]}</em></span></div>`}; const juzTxt=(n,k)=>{const j=juzOf(n,k);return tx("juz",j)+" · "+JN[j-1]};
 function juzNow(){const lim=document.querySelector(".top").getBoundingClientRect().bottom;let k=0;for(const e of document.querySelectorAll(".v")){if(e.getBoundingClientRect().bottom>lim){k=+e.dataset.i;break}}$("juz").textContent=juzTxt(st.n,k)}
 function theme(){const r=document.documentElement;r.style.setProperty("--bg",st.bg);r.style.setProperty("--ink",lum(st.bg)<.45?"#f1f1f1":"#111");r.style.setProperty("--fs",st.fs+"px");$("tc").content=st.bg}
 let lastN=st.n;
 function render(top){if(st.n!==lastN||top){lastN=st.n;apStop();if(st.sp){st.sp=0;save()}}
   const ks=keys();if(!Q[st.n])st.n=ks[0];const v=Q[st.n],nm=NM[st.n]||["Сура "+st.n,""],i=ks.indexOf(st.n);
-  $("sln").textContent=t("surah",st.n)+" ▾";bmUi();$("sel").innerHTML=ks.map(n=>`<option value="${n}"${n===st.n?" selected":""}>${lang()==="ar"?ad(n):n}. ${nmL(n)}</option>`).join("");
-  $("bis").textContent=(st.n===1||st.n===9)?"":(BH[st.n]||BIS);$("har").textContent=nm[1]?"سورة "+nm[1]:"";$("hru").textContent=t("hru",st.n,nmL(st.n),v.length);
+  $("sln").textContent=tx("surah",st.n)+" ▾";bmUi();$("sel").innerHTML=ks.map(n=>`<option value="${n}"${n===st.n?" selected":""}>${lang()==="ar"?ad(n):n}. ${nmL(n)}</option>`).join("");
+  $("bis").textContent=(st.n===1||st.n===9)?"":(BH[st.n]||BIS);$("har").textContent=nm[1]?"سورة "+nm[1]:"";$("hru").textContent=tx("hru",st.n,nmL(st.n),v.length);
   const mk=k=>st.mark&&st.mark.n===st.n&&st.mark.v===k?" mark":"";$("text").className="t"+(st.tr?" tl":"");$("trb").classList.toggle("on",!!st.tr);
   $("text").innerHTML=st.tr?v.map((x,k)=>`${jzDiv(st.n,k)}<div class="v vb${mk(k)}" data-i="${k}"><div class="va">${x}&nbsp;<i class="vn">۝${ad(k+1)}</i></div><div class="vt">${TR[st.n][k]}</div></div>`).join(""):v.map((x,k)=>`${jzDiv(st.n,k)}<span class="v${mk(k)}" data-i="${k}">${x}&nbsp;<i class="vn">۝${ad(k+1)}</i></span>`).join(" ");
   $("prev").disabled=i<=0;$("next").disabled=i>=ks.length-1;
-  $("palbox").innerHTML=PAL.map((p,pi)=>`<button class="sw${st.bg===p[0]?" sel":""}" style="background:${p[0]}" aria-label="${t("pal")[pi]}" data-c="${p[0]}"></button>`).join("")+`<input type="color" id="cust" value="${st.bg}" aria-label="${t("custom")}" style="width:44px;height:44px;border:0;padding:0;background:none">`;
+  $("palbox").innerHTML=PAL.map((p,pi)=>`<button class="sw${st.bg===p[0]?" sel":""}" style="background:${p[0]}" aria-label="${tx("pal")[pi]}" data-c="${p[0]}"></button>`).join("")+`<input type="color" id="cust" value="${st.bg}" aria-label="${tx("custom")}" style="width:44px;height:44px;border:0;padding:0;background:none">`;
   $("cust").oninput=e=>{st.bg=e.target.value;save();theme()};
   theme();save();if(top){scrollTo(0,0);apReset()}
   juzNow();
@@ -207,7 +207,7 @@ $("trb").onclick=()=>{st.tr=!st.tr;render()};
 $("pal").onclick=()=>$("palbox").classList.toggle("on");
 document.addEventListener("click",e=>{if(!$("palbox").classList.contains("on"))return;if(e.target.closest&&e.target.closest("#pal"))return;$("palbox").classList.remove("on")});
 $("palbox").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-c]");if(!b)return;st.bg=b.dataset.c;render()};
-$("text").onclick=e=>{const s=e.target.closest(".v");if(!s)return;const k=+s.dataset.i,rm=st.mark&&st.mark.n===st.n&&st.mark.v===k;st.mark=rm?null:{n:st.n,v:k};toast(rm?t("bm_off"):t("bm_on",st.n,k+1));render()};
+$("text").onclick=e=>{const s=e.target.closest(".v");if(!s)return;const k=+s.dataset.i,rm=st.mark&&st.mark.n===st.n&&st.mark.v===k;st.mark=rm?null:{n:st.n,v:k};toast(rm?tx("bm_off"):tx("bm_on",st.n,k+1));render()};
 const CITIES=[["Москва",55.7558,37.6173,"Europe/Moscow"],["Санкт-Петербург",59.9343,30.3351,"Europe/Moscow"],["Казань",55.7887,49.1221,"Europe/Moscow"],["Махачкала",42.9849,47.5047,"Europe/Moscow"],["Грозный",43.318,45.6949,"Europe/Moscow"],["Нальчик",43.4981,43.6189,"Europe/Moscow"],["Уфа",54.7388,55.9721,"Asia/Yekaterinburg"],["Екатеринбург",56.8389,60.6057,"Asia/Yekaterinburg"],["Новосибирск",55.0084,82.9357,"Asia/Novosibirsk"],["Ташкент",41.2995,69.2401,"Asia/Tashkent"],["Алматы",43.222,76.8512,"Asia/Almaty"],["Баку",40.4093,49.8671,"Asia/Baku"],["Стамбул",41.0082,28.9784,"Europe/Istanbul"],["Каир",30.0444,31.2357,"Africa/Cairo"],["Дубай",25.2048,55.2708,"Asia/Dubai"],["Мекка",21.3891,39.8579,"Asia/Riyadh"],["Медина",24.4709,39.6122,"Asia/Riyadh"],["Лондон",51.5072,-0.1276,"Europe/London"],["Берлин",52.52,13.405,"Europe/Berlin"]];
 if(!st.loc){let l=null;try{l=JSON.parse(localStorage.getItem("fajr")||"{}").loc}catch(e){}st.loc=l&&l.lat!=null?l:{name:"Москва",lat:55.7558,lng:37.6173,tz:"Europe/Moscow"}}
 const PN={fajr:"Фаджр",dhuhr:"Зухр",asr:"Аср",maghrib:"Магриб",isha:"Иша"},PL=["fajr","dhuhr","asr","maghrib","isha"];
@@ -231,16 +231,16 @@ const AG={fajr:["#1b2a4e","#5b4b8a","#e9a58a"],dhuhr:["#1f6fb2","#5fb0e6","#bfe6
 if(st.al===undefined)st.al=true;
 let alT=0;
 function chime(){try{const c=new(window.AudioContext||window.webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+i*.35;o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.25,s+.05);g.gain.linearRampToValueAtTime(0,s+.9);o.start(s);o.stop(s+1)})}catch(e){}}
-function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradient(180deg,"+g[0]+","+g[1]+" 55%,"+g[2]+")";$("an").textContent=t("pn")[k];
+function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradient(180deg,"+g[0]+","+g[1]+" 55%,"+g[2]+")";$("an").textContent=tx("pn")[k];
  let hm="";try{hm=new Intl.DateTimeFormat(lang(),{hour:"2-digit",minute:"2-digit",timeZone:st.loc.tz}).format(new Date(t))}catch(e){}
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261204124000";
+const BUILD="20261204125000";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 const updBlocked=()=>document.hidden||ap||["sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
-async function updApply(){if(updBlocked())return;updReady=false;try{savePos()}catch(e){}try{save()}catch(e){}toast(t("reload"));location.reload()}
+async function updApply(){if(updBlocked())return;updReady=false;try{savePos()}catch(e){}try{save()}catch(e){}toast(tx("reload"));location.reload()}
 async function chkUpd(){if(updReady){updApply();return}if(updBusy||!/github\.io$/.test(location.hostname))return;updBusy=true;
  try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===BUILD)return;
   const p=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(!p.ok)return;const b=await p.blob();if(!(await b.text()).includes('BUILD="'+v+'"'))return;
@@ -251,23 +251,23 @@ $("ax").onclick=()=>{$("alrt").hidden=true;clearTimeout(alT)};
 $("alon").onchange=e=>{st.al=e.target.checked;save()};
 $("altest").onclick=()=>{$("sbg").hidden=true;showAlert(nextP().k,Date.now())};
 let tmEnd=0;
-function tmrTick(){const tm=$("tmr");if(!tmEnd){tm.hidden=true;return}const r=tmEnd-Date.now();if(r<=0){tmEnd=0;tm.hidden=true;toast(t("tm_end"));return}tm.hidden=false;tm.textContent=t("left",cd(r))}
+function tmrTick(){const tm=$("tmr");if(!tmEnd){tm.hidden=true;return}const r=tmEnd-Date.now();if(r<=0){tmEnd=0;tm.hidden=true;toast(tx("tm_end"));return}tm.hidden=false;tm.textContent=tx("left",cd(r))}
 $("tmr").onclick=()=>{tmEnd=0;tmrTick()};
-function tickP(){try{tmrTick()}catch(e){}try{const n=nextP();$("pn").textContent=t("pn")[n.k];$("pc").textContent=cd(n.at-Date.now())}catch(e){}try{chkAlert()}catch(e){}try{juzNow()}catch(e){}}
+function tickP(){try{tmrTick()}catch(e){}try{const n=nextP();$("pn").textContent=tx("pn")[n.k];$("pc").textContent=cd(n.at-Date.now())}catch(e){}try{chkAlert()}catch(e){}try{juzNow()}catch(e){}}
 /* название места по координатам (BigDataCloud, без ключа) и мини-карта (CARTO/OpenStreetMap) */
 async function placeName(){const L=st.loc,l=lang();if(L.name!=="Моё местоположение")return "";L.place=L.place||{};if(L.place[l])return L.place[l];
  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${L.lat}&longitude=${L.lng}&localityLanguage=${l}`,{signal:ac.signal});clearTimeout(tm);if(!r.ok)return "";
   const d=await r.json(),c=d.city||d.locality||d.principalSubdivision||"",n=[c,d.countryName].filter(Boolean).join(l==="ar"?"، ":", ");if(!n)return "";if(st.loc===L){L.place[l]=n;save()}return n}catch(e){return ""}}
 function drawMap(){const e=$("lmap"),L=st.loc;if(!e)return;if(L.lat==null||!navigator.onLine){e.hidden=true;return}
  const z=11,n=256*2**z,px=(L.lng+180)/360*n,sl=Math.sin(L.lat*Math.PI/180),py=(.5-Math.log((1+sl)/(1-sl))/(4*Math.PI))*n;let h="";
- for(let tx=Math.floor((px-260)/256);tx<=Math.floor((px+260)/256);tx++)for(let ty=Math.floor((py-80)/256);ty<=Math.floor((py+80)/256);ty++){const m=2**z,wx=((tx%m)+m)%m;h+=`<img alt="" src="https://basemaps.cartocdn.com/rastertiles/voyager/${z}/${wx}/${ty}@2x.png" style="left:calc(50% + ${Math.round(tx*256-px)}px);top:calc(50% + ${Math.round(ty*256-py)}px)" onerror="this.closest('.lmap').hidden=true">`}
- e.innerHTML=h+'<svg class="lpin" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31s10-10.2 10-18A10 10 0 0 0 2 13c0 7.8 10 18 10 18z" fill="#e5484d" stroke="#fff" stroke-width="2"/><circle cx="12" cy="13" r="3.6" fill="#fff"/></svg><small class="latt">© OpenStreetMap · © CARTO</small>';e.hidden=false}
-function locUi(){$("alon").checked=st.al!==false;$("lcur").textContent=cityL(st.loc.name);$("city").hidden=true;drawMap();if(st.loc.name==="Моё местоположение"&&!(st.loc.place&&st.loc.place[lang()]))placeName().then(n=>{if(n)$("lcur").textContent=n});$("city").innerHTML='<option value="">'+t("pick_city")+'</option>'+CITIES.map((c,i)=>`<option value="${i}">${cityL(c[0])}</option>`).join("")}
+ for(let tx=Math.floor((px-260)/256);tx<=Math.floor((px+260)/256);tx++)for(let ty=Math.floor((py-80)/256);ty<=Math.floor((py+80)/256);ty++){const m=2**z,wx=((tx%m)+m)%m;const sd="abcd"[(wx+ty)%4];h+=`<img alt="" src="https://${sd}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${wx}/${ty}@2x.png" data-o="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" style="left:calc(50% + ${Math.round(tx*256-px)}px);top:calc(50% + ${Math.round(ty*256-py)}px)" onload="this.closest('.lmap').hidden=false" onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}">`}
+ e.innerHTML=h+'<svg class="lpin" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31s10-10.2 10-18A10 10 0 0 0 2 13c0 7.8 10 18 10 18z" fill="#e5484d" stroke="#fff" stroke-width="2"/><circle cx="12" cy="13" r="3.6" fill="#fff"/></svg><small class="latt">© OpenStreetMap · © CARTO</small>';e.hidden=true}
+function locUi(){$("alon").checked=st.al!==false;$("lcur").textContent=cityL(st.loc.name);$("city").hidden=true;drawMap();if(st.loc.name==="Моё местоположение"&&!(st.loc.place&&st.loc.place[lang()]))placeName().then(n=>{if(n)$("lcur").textContent=n});$("city").innerHTML='<option value="">'+tx("pick_city")+'</option>'+CITIES.map((c,i)=>`<option value="${i}">${cityL(c[0])}</option>`).join("")}
 $("pt").onclick=()=>{locUi();$("lst").textContent="";$("sbg").hidden=false};
 $("sbg").onclick=e=>{if(e.target===$("sbg"))$("sbg").hidden=true};$("lx").onclick=()=>$("sbg").hidden=true;
-$("city").onchange=e=>{if(e.target.value==="")return;const c=CITIES[+e.target.value];st.loc={name:c[0],lat:c[1],lng:c[2],tz:c[3]};save();tickP();locUi();$("sbg").hidden=true;toast(t("pt_for",cityL(c[0])))};
-$("det").onclick=()=>{const m=$("lst");m.textContent=t("detecting");if(!navigator.geolocation){m.textContent=t("geo_na");$("city").hidden=false;return}
- navigator.geolocation.getCurrentPosition(q=>{const{latitude:a,longitude:b}=q.coords,nr=CITIES.reduce((r,c)=>{const x=(c[1]-a)*RD,y=(c[2]-b)*RD,h=Math.sin(x/2)**2+Math.cos(a*RD)*Math.cos(c[1]*RD)*Math.sin(y/2)**2,d=12742*Math.asin(Math.sqrt(h));return d<r.d?{d,n:c[0]}:r},{d:1e9}).n;st.loc={name:"Моё местоположение",lat:a,lng:b,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,near:nr,place:{}};save();tickP();m.textContent="";locUi();placeName().then(n=>{locUi();toast(n?t("geo_at",n):t("geo_ok"))})},er=>{m.textContent=t("geo_err",er.code===1);$("city").hidden=false},{timeout:15000})};
+$("city").onchange=e=>{if(e.target.value==="")return;const c=CITIES[+e.target.value];st.loc={name:c[0],lat:c[1],lng:c[2],tz:c[3]};save();tickP();locUi();$("sbg").hidden=true;toast(tx("pt_for",cityL(c[0])))};
+$("det").onclick=()=>{const m=$("lst");m.textContent=tx("detecting");if(!navigator.geolocation){m.textContent=tx("geo_na");$("city").hidden=false;return}
+ navigator.geolocation.getCurrentPosition(q=>{const{latitude:a,longitude:b}=q.coords,nr=CITIES.reduce((r,c)=>{const x=(c[1]-a)*RD,y=(c[2]-b)*RD,h=Math.sin(x/2)**2+Math.cos(a*RD)*Math.cos(c[1]*RD)*Math.sin(y/2)**2,d=12742*Math.asin(Math.sqrt(h));return d<r.d?{d,n:c[0]}:r},{d:1e9}).n;st.loc={name:"Моё местоположение",lat:a,lng:b,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,near:nr,place:{}};save();tickP();m.textContent="";locUi();placeName().then(n=>{locUi();toast(n?tx("geo_at",n):tx("geo_ok"))})},er=>{m.textContent=tx("geo_err",er.code===1);$("city").hidden=false},{timeout:15000})};
 tickP();setInterval(tickP,1000);
 let ap=false,apPos=0,apBase=0,apT=0,apV=0,apHold=false,apR=0,wl=null;
 const mainEl=document.querySelector("main");
@@ -283,28 +283,28 @@ function apLoop(t){if(!ap)return;if(!apT)apT=t;const dt=Math.min(t-apT,100)/1000
  if(apHold){apPos=scrollY;apBase=scrollY;apV=0;requestAnimationFrame(apLoop);return}
  apV+=(apSpeed(st.sp)-apV)*Math.min(1,dt*3);apPos+=apV*dt;
  const max=document.documentElement.scrollHeight-innerHeight;
- if(apPos>=max){apPos=max;apStop();toast(t("sura_end"));return}
+ if(apPos>=max){apPos=max;apStop();toast(tx("sura_end"));return}
  let off=apPos-apBase;if(off>150){apBase=Math.floor(apPos);scrollTo(0,apBase);off=apPos-apBase}
  mainEl.style.transform="translate3d(0,"+(-off)+"px,0)";requestAnimationFrame(apLoop)}
 function setSpeed(v){st.sp=v;save();if(v>0)apStart();else apStop();apIcon()}
 function spdUi(){$("spr").value=st.sp;$("sprv").textContent=st.sp;estUi()}
 apIcon();
-$("asb").onclick=()=>{if(ap){apStop();toast(t("as_off"));return}spdUi();$("asbg").hidden=false};
+$("asb").onclick=()=>{if(ap){apStop();toast(tx("as_off"));return}spdUi();$("asbg").hidden=false};
 $("spr").oninput=e=>{setSpeed(+e.target.value);$("sprv").textContent=st.sp;estUi()};
 let asDown=null;$("asbg").addEventListener("pointerdown",e=>{asDown=e.target});$("asbg").onclick=e=>{if(e.target===$("asbg")&&asDown===$("asbg"))$("asbg").hidden=true;asDown=null};$("asx").onclick=()=>$("asbg").hidden=true;
-function estUi(){const d=Math.max(0,document.documentElement.scrollHeight-innerHeight-scrollY);$("est").textContent=st.sp?t("est",Math.max(1,Math.round(d/apSpeed(st.sp)/60))):t("scroll_off");document.querySelectorAll("#asbg .tp button").forEach(b=>b.classList.toggle("on",+b.dataset.m===st.min))}
-document.querySelectorAll("#asbg .tp button").forEach(b=>b.onclick=()=>{st.min=+b.dataset.m;save();tmEnd=Date.now()+st.min*6e4;tmrTick();estUi();toast(t("timer",st.min))});
+function estUi(){const d=Math.max(0,document.documentElement.scrollHeight-innerHeight-scrollY);$("est").textContent=st.sp?tx("est",Math.max(1,Math.round(d/apSpeed(st.sp)/60))):tx("scroll_off");document.querySelectorAll("#asbg .tp button").forEach(b=>b.classList.toggle("on",+b.dataset.m===st.min))}
+document.querySelectorAll("#asbg .tp button").forEach(b=>b.onclick=()=>{st.min=+b.dataset.m;save();tmEnd=Date.now()+st.min*6e4;tmrTick();estUi();toast(tx("timer",st.min))});
 document.addEventListener("touchstart",()=>{if(ap){apCommit();apHold=true}},{passive:true});
 ["touchend","touchcancel"].forEach(n=>document.addEventListener(n,()=>{if(!ap)return;clearTimeout(apR);apR=setTimeout(()=>{apHold=false;apPos=scrollY;apBase=scrollY;apT=0;mainEl.style.willChange="transform"},900)},{passive:true}));
 const IB=f=>'<svg class="ic" viewBox="0 0 24 24" fill="'+(f?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
 function bmUi(){$("bmb").innerHTML=IB(!!st.mark)}
 function apResync(){if(ap){mainEl.style.transform="";apPos=scrollY;apBase=scrollY;apT=0}}
-$("bmb").onclick=()=>{if(!st.mark){toast(t("bm_hint"));return}const m=st.mark;if(m.n!==st.n){st.n=m.n;render(1)}const el=document.querySelector('.v[data-i="'+m.v+'"]');if(el){el.scrollIntoView({block:"center"});apResync();toast(t("bm_go",m.n,m.v+1))}};
+$("bmb").onclick=()=>{if(!st.mark){toast(tx("bm_hint"));return}const m=st.mark;if(m.n!==st.n){st.n=m.n;render(1)}const el=document.querySelector('.v[data-i="'+m.v+'"]');if(el){el.scrollIntoView({block:"center"});apResync();toast(tx("bm_go",m.n,m.v+1))}};
 function savePos(){for(const e of document.querySelectorAll(".v")){if(e.getBoundingClientRect().bottom>84){st.pos={n:st.n,v:+e.dataset.i};save();return}}}
 let spT=0;addEventListener("scroll",()=>{clearTimeout(spT);spT=setTimeout(savePos,350)},{passive:true});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)savePos()});addEventListener("pagehide",savePos);
 function restorePos(){const p=st.pos&&st.pos.n===st.n?st.pos:(st.mark&&st.mark.n===st.n?st.mark:null);if(!p)return;const el=document.querySelector('.v[data-i="'+p.v+'"]');if(el){el.scrollIntoView({block:"start"});scrollBy(0,-90)}}
-function setFs(v){v=Math.max(20,Math.min(72,Math.round(v)));if(v===st.fs)return;st.fs=v;theme();save();toast(t("fs",v))}
+function setFs(v){v=Math.max(20,Math.min(72,Math.round(v)));if(v===st.fs)return;st.fs=v;theme();save();toast(tx("fs",v))}
 let pd=0,pf=0,ey=null,ef=0;
 const pdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 document.addEventListener("touchstart",e=>{if(e.touches.length===2){pd=pdist(e.touches);pf=st.fs}},{passive:true});
@@ -357,23 +357,23 @@ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>',
 link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
 qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5h-2.5zM18 18h2.5v2.5H18z" fill="currentColor" stroke="none"/></svg>'};
-function insUi(){const a=isAnd&&!isIOS,s=t(a?"and":"ios"),ic=a?[IC.dots,IC.phone,IC.dl]:[IC.share,IC.add,IC.ok];
- $("inst").textContent=t("ins_t");$("inss").textContent=t("ins_sub");$("insl").innerHTML=s.map((x,i)=>`<li><span class="ino">${lang()==="ar"?ad(i+1):i+1}</span><span class="ini">${ic[i]}</span><span>${x}</span></li>`).join("");
- $("insn").textContent=t(a?"and_note":"ios_note");$("insb").textContent=t("and_btn");$("insb").hidden=!(a&&bip);$("insok").textContent=t("ins_ok")}
+function insUi(){const a=isAnd&&!isIOS,s=tx(a?"and":"ios"),ic=a?[IC.dots,IC.phone,IC.dl]:[IC.share,IC.add,IC.ok];
+ $("inst").textContent=tx("ins_t");$("inss").textContent=tx("ins_sub");$("insl").innerHTML=s.map((x,i)=>`<li><span class="ino">${lang()==="ar"?ad(i+1):i+1}</span><span class="ini">${ic[i]}</span><span>${x}</span></li>`).join("");
+ $("insn").textContent=tx(a?"and_note":"ios_note");$("insb").textContent=tx("and_btn");$("insb").hidden=!(a&&bip);$("insok").textContent=tx("ins_ok")}
 function insShow(){insUi();$("insbg").hidden=false}
 const needIns=()=>!isSA()&&(isIOS||isAnd)&&(window.top===window||/[?&]ins=1/.test(location.search));
 function lpShow(){document.querySelectorAll("#lpbg [data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===lang()));$("lpbg").hidden=false}
 function setLang(l){st.lang=l;st.langSet=1;save();applyLang()}
-function applyLang(){const l=lang(),rtl=l==="ar";document.documentElement.lang=l;document.title=t("title");
- document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ta)));
- $("tmr").title=t("tmr_t");$("hint").innerHTML=t("hint");
+function applyLang(){const l=lang(),rtl=l==="ar";document.documentElement.lang=l;document.title=tx("title");
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tx(e.dataset.t));document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",tx(e.dataset.ta)));
+ $("tmr").title=tx("tmr_t");$("hint").innerHTML=tx("hint");
  document.querySelectorAll(".sheet,.hint,#alrt").forEach(e=>e.dir=rtl?"rtl":"ltr");
- document.querySelectorAll("#asbg .tp button").forEach(b=>b.textContent=t("min",+b.dataset.m));
+ document.querySelectorAll("#asbg .tp button").forEach(b=>b.textContent=tx("min",+b.dataset.m));
  document.querySelectorAll("#lseg [data-l],#lpbg [data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
  if(!$("insbg").hidden)insUi();if(!$("sbg").hidden)locUi();render();tickP()}
-async function shareLink(){const d={title:t("title"),text:t("sh_text"),url:APPURL};try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==="AbortError")return}
- try{await navigator.clipboard.writeText(APPURL);toast(t("copied"))}catch(e){const i=document.createElement("textarea");i.value=APPURL;document.body.appendChild(i);i.select();try{document.execCommand("copy");toast(t("copied"))}catch(e2){toast(APPURL)}i.remove()}}
-function qrShow(){$("qrimg").innerHTML=qrSvg(APPURL);$("qrname").textContent=t("title");$("qrcap").textContent=t("qr_cap");$("qrurl").textContent=APPURL.replace(/^https:\/\//,"");$("qrx").textContent=t("close");$("qrbg").hidden=false}
+async function shareLink(){const d={title:tx("title"),text:tx("sh_text"),url:APPURL};try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(APPURL);toast(tx("copied"))}catch(e){const i=document.createElement("textarea");i.value=APPURL;document.body.appendChild(i);i.select();try{document.execCommand("copy");toast(tx("copied"))}catch(e2){toast(APPURL)}i.remove()}}
+function qrShow(){$("qrimg").innerHTML=qrSvg(APPURL);$("qrname").textContent=tx("title");$("qrcap").textContent=tx("qr_cap");$("qrurl").textContent=APPURL.replace(/^https:\/\//,"");$("qrx").textContent=tx("close");$("qrbg").hidden=false}
 $("lseg").onclick=e=>{const b=e.target.closest("[data-l]");if(b)setLang(b.dataset.l)};
 $("shl").onclick=shareLink;$("shq").onclick=qrShow;
 $("qrx").onclick=()=>$("qrbg").hidden=true;$("qrbg").onclick=e=>{if(e.target===$("qrbg"))$("qrbg").hidden=true};
