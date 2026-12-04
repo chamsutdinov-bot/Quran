@@ -85,10 +85,10 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
 .lmap img{position:absolute;width:128px;height:128px;max-width:none;pointer-events:none}.lpin{position:absolute;left:50%;top:50%;width:24px;height:32px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #0005)}
 .latt{position:absolute;right:6px;bottom:3px;font-size:9px;color:#333;background:#fffb;padding:0 4px;border-radius:4px}
 @media (min-width:440px) and (max-width:480px) and (max-height:720px) and (orientation:portrait){.sbg{align-items:flex-start;padding-top:165px}.sbg>.sheet,.sbg>.qrt{max-height:calc(100dvh - 180px)}}
-.vsel{background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:8px;box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 22%,transparent)}
-.bmbar{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;z-index:35;box-sizing:border-box;padding:12px;border-radius:20px;background:color-mix(in srgb,var(--bg) 88%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 10px 30px #0003;display:flex;flex-direction:column;gap:10px}
-.bmt{display:flex;align-items:center;gap:10px;font-size:15px}.bmt svg{width:20px;height:20px;flex:none}
-.bmbt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.bmbt button{min-height:44px;font-size:14px;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bmo{background:var(--ink);color:var(--bg);font-weight:600}
+.vsel{background:linear-gradient(color-mix(in srgb,var(--ink) 13%,transparent),color-mix(in srgb,var(--ink) 13%,transparent)) no-repeat 0 62%/100% 64%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:0}
+.bmbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:340px;margin:0 auto;z-index:35;box-sizing:border-box;padding:8px 10px;border-radius:16px;background:color-mix(in srgb,var(--bg) 88%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 10px 30px #0003;display:flex;flex-direction:column;gap:7px}
+.bmt{display:flex;align-items:center;gap:8px;font-size:13px;padding:0 2px}.bmt svg{width:16px;height:16px;flex:none}
+.bmbt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.bmbt button{min-height:36px;height:36px;border-radius:11px;font-size:13px;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bmo{background:var(--ink);color:var(--bg);font-weight:600}
 </style>
 </head>
 <body>
@@ -249,7 +249,7 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261204151700";
+const BUILD="20261204161200";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 const updBlocked=()=>document.hidden||ap||["bmbar","sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
