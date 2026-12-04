@@ -76,6 +76,14 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
 #sbg .sec{margin-top:8px;padding-top:8px}#sbg .sub{margin:0 0 4px;font-size:.8rem}
 #sbg .seg3,#sbg .shr{gap:6px;margin:0}#sbg .seg3 button,#sbg .shr button{min-height:36px;height:36px;font-size:14px;border-radius:12px}#sbg .shr svg{width:18px;height:18px}
 .qrt{width:min(100%,270px);padding:16px;border-radius:22px}.qrt b{font-size:1.05rem;margin-bottom:8px}#qrimg svg{max-width:190px}.qrt p{font-size:.85rem;margin-top:8px}.qrt small{font-size:.75rem}.qrt button{min-height:38px;margin-top:12px}
+@media (orientation:landscape) and (max-height:500px){#insbg .sheet{max-width:660px;padding:12px 16px}.insh img{width:40px;height:40px;border-radius:10px}.insh b{font-size:1rem}#inss{display:none}
+.insl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.insl li{flex-wrap:wrap;align-items:center;border:0;padding:4px 0;font-size:14px;gap:6px}.insl li>span:last-child{flex-basis:100%}.ini{width:32px;height:32px}
+#insn{font-size:.78rem}#insok,#insb{min-height:38px;margin-top:4px}
+.qrt{width:min(100%,460px);display:grid;grid-template-columns:150px 1fr;gap:4px 16px;align-items:center;text-align:start}.qrt b{grid-column:2;grid-row:1;margin:0}#qrimg{grid-column:1;grid-row:1/span 4}#qrimg svg{max-width:150px}.qrt p,.qrt small{grid-column:2;margin:0}.qrt button{grid-column:2;margin-top:6px}}
+#toast{width:max-content;text-align:center}
+.lmap{position:relative;height:104px;margin:4px 0 6px;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);direction:ltr}
+.lmap img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.lpin{position:absolute;left:50%;top:50%;width:24px;height:32px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #0005)}
+.latt{position:absolute;right:6px;bottom:3px;font-size:9px;color:#333;background:#fffb;padding:0 4px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -99,7 +107,7 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
   <div class="nav"><button id="prev" data-t="prev"></button><button id="next" data-t="next"></button></div>
   <p class="hint" id="hint"></p>
 </main>
-<div class="sbg" id="sbg" hidden><div class="sheet"><div class="csh"><b data-t="pt_title"></b><button id="lx" class="xb" data-ta="close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crow"><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span id="lcur" class="grow"></span><button id="det" class="pill" data-t="det_s"></button></div><div class="sub" id="lst"></div><select id="city" data-ta="a_city" hidden></select><div class="crow"><span class="grow wr" data-t="alset"></span><button id="altest" class="pill" data-t="altest_s"></button><input type="checkbox" id="alon"></div><div class="sec"><div class="sub" data-t="lang_l"></div><div class="seg3" id="lseg"><button data-l="ru">Русский</button><button data-l="en">English</button><button data-l="ar" lang="ar">العربية</button></div></div><div class="sec"><div class="sub" data-t="share_l"></div><div class="shr"><button id="shl"><span class="shi"></span><span data-t="sh_link"></span></button><button id="shq"><span class="shi"></span><span data-t="sh_qr"></span></button></div></div></div></div>
+<div class="sbg" id="sbg" hidden><div class="sheet"><div class="csh"><b data-t="pt_title"></b><button id="lx" class="xb" data-ta="close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crow"><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span id="lcur" class="grow"></span><button id="det" class="pill" data-t="det_s"></button></div><div class="lmap" id="lmap" hidden></div><div class="sub" id="lst"></div><select id="city" data-ta="a_city" hidden></select><div class="crow"><span class="grow wr" data-t="alset"></span><button id="altest" class="pill" data-t="altest_s"></button><input type="checkbox" id="alon"></div><div class="sec"><div class="sub" data-t="lang_l"></div><div class="seg3" id="lseg"><button data-l="ru">Русский</button><button data-l="en">English</button><button data-l="ar" lang="ar">العربية</button></div></div><div class="sec"><div class="sub" data-t="share_l"></div><div class="shr"><button id="shl"><span class="shi"></span><span data-t="sh_link"></span></button><button id="shq"><span class="shi"></span><span data-t="sh_qr"></span></button></div></div></div></div>
 <div class="sbg" id="asbg" hidden><div class="sheet"><b data-t="a_as"></b><div class="sub" data-t="as_sub"></div><div class="tp"><button data-m="5">5 мин</button><button data-m="10">10 мин</button><button data-m="15">15 мин</button><button data-m="20">20 мин</button></div><div class="sub" id="est" style="min-height:1.3em;margin:-6px 0 10px"></div><div class="sub" data-t="as_sub2"></div><div class="spdr"><input type="range" id="spr" min="0" max="10" step="1" data-ta="a_spd"><b id="sprv">0</b></div><div class="sub" style="display:flex;justify-content:space-between;margin:-4px 0 8px"><span>0</span><span>10</span></div><button id="asx" style="width:100%;margin-top:4px" data-t="close"></button></div></div>
 <div id="alrt" hidden role="alertdialog" data-ta="al_title">
   <svg class="amoon" viewBox="0 0 100 100" width="92" height="92" aria-hidden="true"><path d="M62 12a40 40 0 1 0 0 76a32 32 0 1 1 0-76z" fill="#fff"/><path d="M80 28l3.5 8 8.5.8-6.5 5.7 2 8.5-7.5-4.5-7.5 4.5 2-8.5-6.5-5.7 8.5-.8z" fill="#fff"/></svg>
@@ -127,7 +135,7 @@ as_sub:"Выберите, за сколько прочитать текущую 
 pal:["Белый","Кремовый","Мятный","Небесный","Сепия","Серый","Ночной","Чёрный"],custom:"Свой цвет",juz:n=>"Джуз "+n,juzEnd:n=>"Конец "+n+"-го джуза",hru:(n,nm,c)=>"Сура "+n+" · "+nm+" · аятов: "+c,
 bm_off:"Закладка снята",bm_on:(n,v)=>"Закладка сохранена: сура "+n+", аят "+v,bm_go:(n,v)=>"Закладка: сура "+n+", аят "+v,bm_hint:"Нажмите на аят, чтобы поставить закладку",
 pn:{fajr:"Фаджр",dhuhr:"Зухр",asr:"Аср",maghrib:"Магриб",isha:"Иша"},reload:"Обновляем…",tm_end:"Время чтения вышло",left:s=>"Осталось "+s,near:n=>" (ближайший город: "+n+")",pick_city:"Выбрать город",pt_for:c=>"Время намаза для: "+c,
-detecting:"Определяем…",geo_na:"Геолокация недоступна. Выберите город из списка.",myloc:"Моё местоположение",geo_ok:"Место определено, время намаза пересчитано",geo_err:d=>"Не удалось определить ("+(d?"доступ запрещён":"геолокация недоступна")+"). Выберите город из списка.",
+detecting:"Определяем…",geo_na:"Геолокация недоступна. Выберите город из списка.",myloc:"Моё местоположение",geo_ok:"Место определено, время намаза пересчитано",geo_at:n=>"Определено: "+n,geo_err:d=>"Не удалось определить ("+(d?"доступ запрещён":"геолокация недоступна")+"). Выберите город из списка.",
 sura_end:"Конец суры",as_off:"Автопрокрутка выключена",est:m=>"Осталось в суре примерно "+m+" мин при этой скорости",scroll_off:"Прокрутка выключена",timer:m=>"Таймер: "+m+" мин",fs:v=>"Размер шрифта: "+v,
 sh_text:"Коран — читалка с временем намаза",copied:"Ссылка скопирована",qr_cap:"Наведите камеру телефона на код, чтобы открыть приложение",
 ins_t:"Установите приложение на экран «Домой»",ins_sub:"Так оно будет открываться как обычное приложение — сразу и без интернета.",
@@ -141,7 +149,7 @@ as_sub:"Choose how long to read the current surah:",min:n=>n+" min",as_sub2:"Or 
 pal:["White","Cream","Mint","Sky","Sepia","Grey","Night","Black"],custom:"Custom color",juz:n=>"Juz "+n,juzEnd:n=>"End of Juz "+n,hru:(n,nm,c)=>"Surah "+n+" · "+nm+" · "+c+" verses",
 bm_off:"Bookmark removed",bm_on:(n,v)=>"Bookmark saved: surah "+n+", verse "+v,bm_go:(n,v)=>"Bookmark: surah "+n+", verse "+v,bm_hint:"Tap a verse to set a bookmark",
 pn:{fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"},reload:"Updating…",tm_end:"Reading time is up",left:s=>s+" left",near:n=>" (nearest city: "+n+")",pick_city:"Choose a city",pt_for:c=>"Prayer times for: "+c,
-detecting:"Detecting…",geo_na:"Location is unavailable. Choose a city from the list.",myloc:"My location",geo_ok:"Location found, prayer times updated",geo_err:d=>"Could not detect location ("+(d?"access denied":"location unavailable")+"). Choose a city from the list.",
+detecting:"Detecting…",geo_na:"Location is unavailable. Choose a city from the list.",myloc:"My location",geo_ok:"Location found, prayer times updated",geo_at:n=>"Location: "+n,geo_err:d=>"Could not detect location ("+(d?"access denied":"location unavailable")+"). Choose a city from the list.",
 sura_end:"End of surah",as_off:"Auto-scroll off",est:m=>"About "+m+" min left in this surah at this speed",scroll_off:"Scrolling is off",timer:m=>"Timer: "+m+" min",fs:v=>"Font size: "+v,
 sh_text:"Quran reader with prayer times",copied:"Link copied",qr_cap:"Point your phone camera at the code to open the app",
 ins_t:"Add the app to your Home Screen",ins_sub:"It will open like a regular app — instantly and without internet.",
@@ -155,7 +163,7 @@ as_sub:"اختر مدة قراءة السورة الحالية:",min:n=>ad(n)+" 
 pal:["أبيض","كريمي","نعناعي","سماوي","بني فاتح","رمادي","ليلي","أسود"],custom:"لون مخصص",juz:n=>"الجزء "+ad(n),juzEnd:n=>"نهاية الجزء "+ad(n),hru:(n,nm,c)=>"السورة "+ad(n)+" · آياتها "+ad(c),
 bm_off:"أُزيلت العلامة",bm_on:(n,v)=>"حُفظت العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_go:(n,v)=>"العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_hint:"اضغط على آية لوضع علامة",
 pn:{fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"},reload:"جارٍ التحديث…",tm_end:"انتهى وقت القراءة",left:s=>"المتبقي "+s,near:n=>" (أقرب مدينة: "+n+")",pick_city:"اختر مدينة",pt_for:c=>"مواقيت الصلاة في: "+c,
-detecting:"جارٍ التحديد…",geo_na:"تحديد الموقع غير متاح. اختر مدينة من القائمة.",myloc:"موقعي",geo_ok:"تم تحديد الموقع وتحديث مواقيت الصلاة",geo_err:d=>"تعذّر تحديد الموقع ("+(d?"تم رفض الإذن":"الموقع غير متاح")+"). اختر مدينة من القائمة.",
+detecting:"جارٍ التحديد…",geo_na:"تحديد الموقع غير متاح. اختر مدينة من القائمة.",myloc:"موقعي",geo_ok:"تم تحديد الموقع وتحديث مواقيت الصلاة",geo_at:n=>"تم التحديد: "+n,geo_err:d=>"تعذّر تحديد الموقع ("+(d?"تم رفض الإذن":"الموقع غير متاح")+"). اختر مدينة من القائمة.",
 sura_end:"نهاية السورة",as_off:"تم إيقاف التمرير التلقائي",est:m=>"يتبقى في السورة نحو "+ad(m)+" د بهذه السرعة",scroll_off:"التمرير متوقف",timer:m=>"المؤقت: "+ad(m)+" د",fs:v=>"حجم الخط: "+ad(v),
 sh_text:"القرآن الكريم مع مواقيت الصلاة",copied:"تم نسخ الرابط",qr_cap:"وجّه كاميرا الهاتف إلى الرمز لفتح التطبيق",
 ins_t:"أضف التطبيق إلى الشاشة الرئيسية",ins_sub:"سيفتح كتطبيق عادي، فورًا وبدون إنترنت.",
@@ -165,7 +173,7 @@ const detLang=()=>{const l=((navigator.languages&&navigator.languages[0])||navig
 const lang=()=>I[st.lang]?st.lang:detLang();
 const t=(k,...a)=>{let s=I[lang()][k];if(s==null)s=I.ru[k];return typeof s==="function"?s(...a):s};
 const nmL=n=>{const l=lang();return l==="en"?NE[n-1]:l==="ar"?AR[n-1]:SN[n-1]};
-const cityL=nm=>{if(nm==="Моё местоположение")return t("myloc");const i=CITIES.findIndex(c=>c[0]===nm),l=lang();return i>=0&&CTL[l]?CTL[l][i]:nm};
+const cityL=nm=>{if(nm==="Моё местоположение")return(st.loc.place&&st.loc.place[lang()])||t("myloc");const i=CITIES.findIndex(c=>c[0]===nm),l=lang();return i>=0&&CTL[l]?CTL[l][i]:nm};
 let st={n:1,fs:32,bg:"#f6efe0",mark:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem("qr")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("qr",JSON.stringify(st))}catch(e){}};
@@ -228,7 +236,7 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261204121000";
+const BUILD="20261204123000";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 const updBlocked=()=>document.hidden||ap||["sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
@@ -246,12 +254,20 @@ let tmEnd=0;
 function tmrTick(){const tm=$("tmr");if(!tmEnd){tm.hidden=true;return}const r=tmEnd-Date.now();if(r<=0){tmEnd=0;tm.hidden=true;toast(t("tm_end"));return}tm.hidden=false;tm.textContent=t("left",cd(r))}
 $("tmr").onclick=()=>{tmEnd=0;tmrTick()};
 function tickP(){try{tmrTick()}catch(e){}try{const n=nextP();$("pn").textContent=t("pn")[n.k];$("pc").textContent=cd(n.at-Date.now())}catch(e){}try{chkAlert()}catch(e){}try{juzNow()}catch(e){}}
-function locUi(){$("alon").checked=st.al!==false;$("lcur").textContent=cityL(st.loc.name);$("city").hidden=true;$("city").innerHTML='<option value="">'+t("pick_city")+'</option>'+CITIES.map((c,i)=>`<option value="${i}">${cityL(c[0])}</option>`).join("")}
+/* название места по координатам (BigDataCloud, без ключа) и мини-карта (CARTO/OpenStreetMap) */
+async function placeName(){const L=st.loc,l=lang();if(L.name!=="Моё местоположение")return "";L.place=L.place||{};if(L.place[l])return L.place[l];
+ try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${L.lat}&longitude=${L.lng}&localityLanguage=${l}`,{signal:ac.signal});clearTimeout(tm);if(!r.ok)return "";
+  const d=await r.json(),c=d.city||d.locality||d.principalSubdivision||"",n=[c,d.countryName].filter(Boolean).join(l==="ar"?"، ":", ");if(!n)return "";if(st.loc===L){L.place[l]=n;save()}return n}catch(e){return ""}}
+function drawMap(){const e=$("lmap"),L=st.loc;if(!e)return;if(L.lat==null||!navigator.onLine){e.hidden=true;return}
+ const z=11,n=256*2**z,px=(L.lng+180)/360*n,sl=Math.sin(L.lat*Math.PI/180),py=(.5-Math.log((1+sl)/(1-sl))/(4*Math.PI))*n;let h="";
+ for(let tx=Math.floor((px-260)/256);tx<=Math.floor((px+260)/256);tx++)for(let ty=Math.floor((py-80)/256);ty<=Math.floor((py+80)/256);ty++){const m=2**z,wx=((tx%m)+m)%m;h+=`<img alt="" src="https://basemaps.cartocdn.com/rastertiles/voyager/${z}/${wx}/${ty}@2x.png" style="left:calc(50% + ${Math.round(tx*256-px)}px);top:calc(50% + ${Math.round(ty*256-py)}px)" onerror="this.closest('.lmap').hidden=true">`}
+ e.innerHTML=h+'<svg class="lpin" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31s10-10.2 10-18A10 10 0 0 0 2 13c0 7.8 10 18 10 18z" fill="#e5484d" stroke="#fff" stroke-width="2"/><circle cx="12" cy="13" r="3.6" fill="#fff"/></svg><small class="latt">© OpenStreetMap · © CARTO</small>';e.hidden=false}
+function locUi(){$("alon").checked=st.al!==false;$("lcur").textContent=cityL(st.loc.name);$("city").hidden=true;drawMap();if(st.loc.name==="Моё местоположение"&&!(st.loc.place&&st.loc.place[lang()]))placeName().then(n=>{if(n)$("lcur").textContent=n});$("city").innerHTML='<option value="">'+t("pick_city")+'</option>'+CITIES.map((c,i)=>`<option value="${i}">${cityL(c[0])}</option>`).join("")}
 $("pt").onclick=()=>{locUi();$("lst").textContent="";$("sbg").hidden=false};
 $("sbg").onclick=e=>{if(e.target===$("sbg"))$("sbg").hidden=true};$("lx").onclick=()=>$("sbg").hidden=true;
 $("city").onchange=e=>{if(e.target.value==="")return;const c=CITIES[+e.target.value];st.loc={name:c[0],lat:c[1],lng:c[2],tz:c[3]};save();tickP();locUi();$("sbg").hidden=true;toast(t("pt_for",cityL(c[0])))};
 $("det").onclick=()=>{const m=$("lst");m.textContent=t("detecting");if(!navigator.geolocation){m.textContent=t("geo_na");$("city").hidden=false;return}
- navigator.geolocation.getCurrentPosition(q=>{const{latitude:a,longitude:b}=q.coords,nr=CITIES.reduce((r,c)=>{const x=(c[1]-a)*RD,y=(c[2]-b)*RD,h=Math.sin(x/2)**2+Math.cos(a*RD)*Math.cos(c[1]*RD)*Math.sin(y/2)**2,d=12742*Math.asin(Math.sqrt(h));return d<r.d?{d,n:c[0]}:r},{d:1e9}).n;st.loc={name:"Моё местоположение",lat:a,lng:b,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,near:nr};save();tickP();locUi();$("sbg").hidden=true;toast(t("geo_ok"))},er=>{m.textContent=t("geo_err",er.code===1);$("city").hidden=false},{timeout:15000})};
+ navigator.geolocation.getCurrentPosition(q=>{const{latitude:a,longitude:b}=q.coords,nr=CITIES.reduce((r,c)=>{const x=(c[1]-a)*RD,y=(c[2]-b)*RD,h=Math.sin(x/2)**2+Math.cos(a*RD)*Math.cos(c[1]*RD)*Math.sin(y/2)**2,d=12742*Math.asin(Math.sqrt(h));return d<r.d?{d,n:c[0]}:r},{d:1e9}).n;st.loc={name:"Моё местоположение",lat:a,lng:b,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,near:nr,place:{}};save();tickP();m.textContent="";locUi();placeName().then(n=>{locUi();toast(n?t("geo_at",n):t("geo_ok"))})},er=>{m.textContent=t("geo_err",er.code===1);$("city").hidden=false},{timeout:15000})};
 tickP();setInterval(tickP,1000);
 let ap=false,apPos=0,apBase=0,apT=0,apV=0,apHold=false,apR=0,wl=null;
 const mainEl=document.querySelector("main");
