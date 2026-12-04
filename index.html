@@ -65,6 +65,17 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
 .ini{flex:none;width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 9%,transparent)}.ini svg{width:22px;height:22px}
 #insb{width:100%;margin:4px 0 8px;font-weight:600;background:var(--ink);color:var(--bg)}#insok{width:100%;margin-top:8px}
 .lpt{text-align:center;line-height:1.6;font-size:1.1rem}.lpt span{display:block}.lpb button{width:100%;height:56px;font-size:18px;margin-top:10px}.lpb button.on,.seg3 button.on{background:color-mix(in srgb,var(--ink) 20%,transparent)}
+#sbg .sheet{max-width:360px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-radius:20px;font-size:15px}
+.csh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}.csh b{font-size:16px}
+.xb{width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:50%;flex:none}.xb .ic{width:16px;height:16px}
+.crow{display:flex;align-items:center;gap:8px;min-height:36px;margin:2px 0}.crow .pin{width:18px;height:18px;flex:none;opacity:.7}
+.grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grow.wr{white-space:normal;line-height:1.25}
+.pill{min-height:32px;height:32px;min-width:0;padding:0 12px;font-size:14px;border-radius:999px;flex:none}
+#sbg select{width:100%;min-height:36px;height:36px;font-size:15px;margin:2px 0 4px}#sbg #lst:empty{display:none}
+#alon{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+#sbg .sec{margin-top:8px;padding-top:8px}#sbg .sub{margin:0 0 4px;font-size:.8rem}
+#sbg .seg3,#sbg .shr{gap:6px;margin:0}#sbg .seg3 button,#sbg .shr button{min-height:36px;height:36px;font-size:14px;border-radius:12px}#sbg .shr svg{width:18px;height:18px}
+.qrt{width:min(100%,270px);padding:16px;border-radius:22px}.qrt b{font-size:1.05rem;margin-bottom:8px}#qrimg svg{max-width:190px}.qrt p{font-size:.85rem;margin-top:8px}.qrt small{font-size:.75rem}.qrt button{min-height:38px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -88,7 +99,7 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
   <div class="nav"><button id="prev" data-t="prev"></button><button id="next" data-t="next"></button></div>
   <p class="hint" id="hint"></p>
 </main>
-<div class="sbg" id="sbg" hidden><div class="sheet"><b data-t="pt_title"></b><div class="sub" id="lcur"></div><button id="det" style="width:100%;margin:8px 0" data-t="det"></button><div class="sub" id="lst"></div><select id="city" data-ta="a_city"></select><label class="alset"><span data-t="alset"></span><input type="checkbox" id="alon"></label><button id="altest" style="width:100%" data-t="altest"></button><div class="sec"><div class="sub" data-t="lang_l"></div><div class="seg3" id="lseg"><button data-l="ru">Русский</button><button data-l="en">English</button><button data-l="ar" lang="ar">العربية</button></div></div><div class="sec"><div class="sub" data-t="share_l"></div><div class="shr"><button id="shl"><span class="shi"></span><span data-t="sh_link"></span></button><button id="shq"><span class="shi"></span><span data-t="sh_qr"></span></button></div></div><button id="lx" style="width:100%;margin-top:10px" data-t="close"></button></div></div>
+<div class="sbg" id="sbg" hidden><div class="sheet"><div class="csh"><b data-t="pt_title"></b><button id="lx" class="xb" data-ta="close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crow"><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span id="lcur" class="grow"></span><button id="det" class="pill" data-t="det_s"></button></div><div class="sub" id="lst"></div><select id="city" data-ta="a_city" hidden></select><div class="crow"><span class="grow wr" data-t="alset"></span><button id="altest" class="pill" data-t="altest_s"></button><input type="checkbox" id="alon"></div><div class="sec"><div class="sub" data-t="lang_l"></div><div class="seg3" id="lseg"><button data-l="ru">Русский</button><button data-l="en">English</button><button data-l="ar" lang="ar">العربية</button></div></div><div class="sec"><div class="sub" data-t="share_l"></div><div class="shr"><button id="shl"><span class="shi"></span><span data-t="sh_link"></span></button><button id="shq"><span class="shi"></span><span data-t="sh_qr"></span></button></div></div></div></div>
 <div class="sbg" id="asbg" hidden><div class="sheet"><b data-t="a_as"></b><div class="sub" data-t="as_sub"></div><div class="tp"><button data-m="5">5 мин</button><button data-m="10">10 мин</button><button data-m="15">15 мин</button><button data-m="20">20 мин</button></div><div class="sub" id="est" style="min-height:1.3em;margin:-6px 0 10px"></div><div class="sub" data-t="as_sub2"></div><div class="spdr"><input type="range" id="spr" min="0" max="10" step="1" data-ta="a_spd"><b id="sprv">0</b></div><div class="sub" style="display:flex;justify-content:space-between;margin:-4px 0 8px"><span>0</span><span>10</span></div><button id="asx" style="width:100%;margin-top:4px" data-t="close"></button></div></div>
 <div id="alrt" hidden role="alertdialog" data-ta="al_title">
   <svg class="amoon" viewBox="0 0 100 100" width="92" height="92" aria-hidden="true"><path d="M62 12a40 40 0 1 0 0 76a32 32 0 1 1 0-76z" fill="#fff"/><path d="M80 28l3.5 8 8.5.8-6.5 5.7 2 8.5-7.5-4.5-7.5 4.5 2-8.5-6.5-5.7 8.5-.8z" fill="#fff"/></svg>
@@ -111,7 +122,7 @@ const LN={ru:"Русский",en:"English",ar:"العربية"};
 const I={ru:{
 title:"Коран",surah:n=>"Сура "+n,a_sel:"Сура",a_pt:"Следующий намаз",a_pal:"Цвет фона",a_tr:"Перевод",a_bm:"Закладка",a_as:"Автопрокрутка",tmr_t:"Нажмите, чтобы остановить",prev:"‹ Назад",next:"Далее ›",
 hint:"Размер шрифта: сведите или разведите два пальца. Кнопка RU включает перевод под каждым аятом. Нажмите на аят — он станет закладкой, при следующем открытии страница вернётся к нему.<br>Текст и шрифт: Комплекс имени короля Фахда (KFGQPC), риваят Хафс. Перевод: Эльмир Кулиев (Tanzil.net).",
-pt_title:"Время намаза",det:"Определить местоположение",a_city:"Город",alset:"Напоминание на весь экран",altest:"Показать пример",close:"Закрыть",lang_l:"Язык",share_l:"Поделиться приложением",sh_link:"Ссылкой",sh_qr:"QR-код",
+pt_title:"Время намаза",det:"Определить местоположение",det_s:"Определить",altest_s:"Пример",a_city:"Город",alset:"Напоминание на весь экран",altest:"Показать пример",close:"Закрыть",lang_l:"Язык",share_l:"Поделиться приложением",sh_link:"Ссылкой",sh_qr:"QR-код",
 as_sub:"Выберите, за сколько прочитать текущую суру:",min:n=>n+" мин",as_sub2:"Или двигайте бегунок: от 0 до 10. На 0 прокрутка выключена.",a_spd:"Скорость автопрокрутки",al_title:"Время намаза",ok:"Хорошо",
 pal:["Белый","Кремовый","Мятный","Небесный","Сепия","Серый","Ночной","Чёрный"],custom:"Свой цвет",juz:n=>"Джуз "+n,juzEnd:n=>"Конец "+n+"-го джуза",hru:(n,nm,c)=>"Сура "+n+" · "+nm+" · аятов: "+c,
 bm_off:"Закладка снята",bm_on:(n,v)=>"Закладка сохранена: сура "+n+", аят "+v,bm_go:(n,v)=>"Закладка: сура "+n+", аят "+v,bm_hint:"Нажмите на аят, чтобы поставить закладку",
@@ -125,7 +136,7 @@ and:["Нажмите «⋮» вверху справа","Выберите «До
 en:{
 title:"Quran",surah:n=>"Surah "+n,a_sel:"Surah",a_pt:"Next prayer",a_pal:"Background color",a_tr:"Translation",a_bm:"Bookmark",a_as:"Auto-scroll",tmr_t:"Tap to stop",prev:"‹ Back",next:"Next ›",
 hint:"Font size: pinch with two fingers. The RU button shows the Russian translation under each verse. Tap a verse to bookmark it — next time the page will return to it.<br>Text and font: King Fahd Complex (KFGQPC), Hafs narration. Translation: Elmir Kuliev (Tanzil.net).",
-pt_title:"Prayer times",det:"Detect my location",a_city:"City",alset:"Full-screen reminder",altest:"Show example",close:"Close",lang_l:"Language",share_l:"Share the app",sh_link:"Link",sh_qr:"QR code",
+pt_title:"Prayer times",det:"Detect my location",det_s:"Detect",altest_s:"Example",a_city:"City",alset:"Full-screen reminder",altest:"Show example",close:"Close",lang_l:"Language",share_l:"Share the app",sh_link:"Link",sh_qr:"QR code",
 as_sub:"Choose how long to read the current surah:",min:n=>n+" min",as_sub2:"Or move the slider from 0 to 10. At 0 scrolling is off.",a_spd:"Auto-scroll speed",al_title:"Prayer time",ok:"OK",
 pal:["White","Cream","Mint","Sky","Sepia","Grey","Night","Black"],custom:"Custom color",juz:n=>"Juz "+n,juzEnd:n=>"End of Juz "+n,hru:(n,nm,c)=>"Surah "+n+" · "+nm+" · "+c+" verses",
 bm_off:"Bookmark removed",bm_on:(n,v)=>"Bookmark saved: surah "+n+", verse "+v,bm_go:(n,v)=>"Bookmark: surah "+n+", verse "+v,bm_hint:"Tap a verse to set a bookmark",
@@ -139,7 +150,7 @@ and:["Tap “⋮” at the top right","Choose “Add to Home screen” or “Ins
 ar:{
 title:"القرآن الكريم",surah:n=>"سورة "+ad(n),a_sel:"السورة",a_pt:"الصلاة القادمة",a_pal:"لون الخلفية",a_tr:"الترجمة",a_bm:"العلامة",a_as:"التمرير التلقائي",tmr_t:"اضغط للإيقاف",prev:"السابق",next:"التالي",
 hint:"حجم الخط: قرّب أو باعد بين إصبعين. زر RU يعرض الترجمة الروسية تحت كل آية. اضغط على آية لتصبح علامة، وستعود الصفحة إليها عند الفتح التالي.<br>النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص. الترجمة: إلمير كولييف (Tanzil.net).",
-pt_title:"مواقيت الصلاة",det:"تحديد موقعي",a_city:"المدينة",alset:"تنبيه بملء الشاشة",altest:"عرض مثال",close:"إغلاق",lang_l:"اللغة",share_l:"مشاركة التطبيق",sh_link:"رابط",sh_qr:"رمز QR",
+pt_title:"مواقيت الصلاة",det:"تحديد موقعي",det_s:"تحديد",altest_s:"مثال",a_city:"المدينة",alset:"تنبيه بملء الشاشة",altest:"عرض مثال",close:"إغلاق",lang_l:"اللغة",share_l:"مشاركة التطبيق",sh_link:"رابط",sh_qr:"رمز QR",
 as_sub:"اختر مدة قراءة السورة الحالية:",min:n=>ad(n)+" د",as_sub2:"أو حرّك المؤشر من ٠ إلى ١٠. عند ٠ يتوقف التمرير.",a_spd:"سرعة التمرير التلقائي",al_title:"حان وقت الصلاة",ok:"حسنًا",
 pal:["أبيض","كريمي","نعناعي","سماوي","بني فاتح","رمادي","ليلي","أسود"],custom:"لون مخصص",juz:n=>"الجزء "+ad(n),juzEnd:n=>"نهاية الجزء "+ad(n),hru:(n,nm,c)=>"السورة "+ad(n)+" · آياتها "+ad(c),
 bm_off:"أُزيلت العلامة",bm_on:(n,v)=>"حُفظت العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_go:(n,v)=>"العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_hint:"اضغط على آية لوضع علامة",
@@ -217,7 +228,7 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261204120000";
+const BUILD="20261204121000";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 const updBlocked=()=>document.hidden||ap||["sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
@@ -235,12 +246,12 @@ let tmEnd=0;
 function tmrTick(){const tm=$("tmr");if(!tmEnd){tm.hidden=true;return}const r=tmEnd-Date.now();if(r<=0){tmEnd=0;tm.hidden=true;toast(t("tm_end"));return}tm.hidden=false;tm.textContent=t("left",cd(r))}
 $("tmr").onclick=()=>{tmEnd=0;tmrTick()};
 function tickP(){try{tmrTick()}catch(e){}try{const n=nextP();$("pn").textContent=t("pn")[n.k];$("pc").textContent=cd(n.at-Date.now())}catch(e){}try{chkAlert()}catch(e){}try{juzNow()}catch(e){}}
-function locUi(){$("alon").checked=st.al!==false;$("lcur").textContent=cityL(st.loc.name)+(st.loc.near?t("near",cityL(st.loc.near)):"");$("city").innerHTML='<option value="">'+t("pick_city")+'</option>'+CITIES.map((c,i)=>`<option value="${i}">${cityL(c[0])}</option>`).join("")}
+function locUi(){$("alon").checked=st.al!==false;$("lcur").textContent=cityL(st.loc.name);$("city").hidden=true;$("city").innerHTML='<option value="">'+t("pick_city")+'</option>'+CITIES.map((c,i)=>`<option value="${i}">${cityL(c[0])}</option>`).join("")}
 $("pt").onclick=()=>{locUi();$("lst").textContent="";$("sbg").hidden=false};
 $("sbg").onclick=e=>{if(e.target===$("sbg"))$("sbg").hidden=true};$("lx").onclick=()=>$("sbg").hidden=true;
 $("city").onchange=e=>{if(e.target.value==="")return;const c=CITIES[+e.target.value];st.loc={name:c[0],lat:c[1],lng:c[2],tz:c[3]};save();tickP();locUi();$("sbg").hidden=true;toast(t("pt_for",cityL(c[0])))};
-$("det").onclick=()=>{const m=$("lst");m.textContent=t("detecting");if(!navigator.geolocation){m.textContent=t("geo_na");return}
- navigator.geolocation.getCurrentPosition(q=>{const{latitude:a,longitude:b}=q.coords,nr=CITIES.reduce((r,c)=>{const x=(c[1]-a)*RD,y=(c[2]-b)*RD,h=Math.sin(x/2)**2+Math.cos(a*RD)*Math.cos(c[1]*RD)*Math.sin(y/2)**2,d=12742*Math.asin(Math.sqrt(h));return d<r.d?{d,n:c[0]}:r},{d:1e9}).n;st.loc={name:"Моё местоположение",lat:a,lng:b,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,near:nr};save();tickP();locUi();$("sbg").hidden=true;toast(t("geo_ok"))},er=>{m.textContent=t("geo_err",er.code===1)},{timeout:15000})};
+$("det").onclick=()=>{const m=$("lst");m.textContent=t("detecting");if(!navigator.geolocation){m.textContent=t("geo_na");$("city").hidden=false;return}
+ navigator.geolocation.getCurrentPosition(q=>{const{latitude:a,longitude:b}=q.coords,nr=CITIES.reduce((r,c)=>{const x=(c[1]-a)*RD,y=(c[2]-b)*RD,h=Math.sin(x/2)**2+Math.cos(a*RD)*Math.cos(c[1]*RD)*Math.sin(y/2)**2,d=12742*Math.asin(Math.sqrt(h));return d<r.d?{d,n:c[0]}:r},{d:1e9}).n;st.loc={name:"Моё местоположение",lat:a,lng:b,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,near:nr};save();tickP();locUi();$("sbg").hidden=true;toast(t("geo_ok"))},er=>{m.textContent=t("geo_err",er.code===1);$("city").hidden=false},{timeout:15000})};
 tickP();setInterval(tickP,1000);
 let ap=false,apPos=0,apBase=0,apT=0,apV=0,apHold=false,apR=0,wl=null;
 const mainEl=document.querySelector("main");
