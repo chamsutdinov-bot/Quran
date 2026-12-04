@@ -1,9 +1,9 @@
 // Офлайн-кэш читалки: страница открывается сразу из памяти телефона,
 // а новая версия тихо скачивается в фоне и появится при следующем запуске.
-const C = 'quran-v1';
+const C = 'quran-v2';
 const SCOPE = self.registration.scope;
 const PAGE = SCOPE; // главная страница хранится под адресом папки
-const CORE = [SCOPE, SCOPE + 'index.html', SCOPE + 'apple-touch-icon.png'];
+const CORE = [SCOPE, SCOPE + 'index.html', SCOPE + 'apple-touch-icon.png', SCOPE + 'manifest.webmanifest', SCOPE + 'icon-192.png', SCOPE + 'icon-512.png'];
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
