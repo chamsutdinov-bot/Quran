@@ -82,8 +82,9 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
 .qrt{width:min(100%,460px);display:grid;grid-template-columns:150px 1fr;gap:4px 16px;align-items:center;text-align:start}.qrt b{grid-column:2;grid-row:1;margin:0}#qrimg{grid-column:1;grid-row:1/span 4}#qrimg svg{max-width:150px}.qrt p,.qrt small{grid-column:2;margin:0}.qrt button{grid-column:2;margin-top:6px}}
 #toast{width:max-content;text-align:center}
 .lmap{position:relative;height:104px;margin:4px 0 6px;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);direction:ltr}
-.lmap img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.lpin{position:absolute;left:50%;top:50%;width:24px;height:32px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #0005)}
+.lmap img{position:absolute;width:128px;height:128px;max-width:none;pointer-events:none}.lpin{position:absolute;left:50%;top:50%;width:24px;height:32px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #0005)}
 .latt{position:absolute;right:6px;bottom:3px;font-size:9px;color:#333;background:#fffb;padding:0 4px;border-radius:4px}
+@media (min-width:440px) and (max-width:480px) and (max-height:720px) and (orientation:portrait){.sbg{align-items:flex-start;padding-top:165px}.sbg>.sheet,.sbg>.qrt{max-height:calc(100dvh - 180px)}}
 </style>
 </head>
 <body>
@@ -236,7 +237,7 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261204125000";
+const BUILD="20261204141500";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 const updBlocked=()=>document.hidden||ap||["sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
@@ -254,14 +255,14 @@ let tmEnd=0;
 function tmrTick(){const tm=$("tmr");if(!tmEnd){tm.hidden=true;return}const r=tmEnd-Date.now();if(r<=0){tmEnd=0;tm.hidden=true;toast(tx("tm_end"));return}tm.hidden=false;tm.textContent=tx("left",cd(r))}
 $("tmr").onclick=()=>{tmEnd=0;tmrTick()};
 function tickP(){try{tmrTick()}catch(e){}try{const n=nextP();$("pn").textContent=tx("pn")[n.k];$("pc").textContent=cd(n.at-Date.now())}catch(e){}try{chkAlert()}catch(e){}try{juzNow()}catch(e){}}
-/* название места по координатам (BigDataCloud, без ключа) и мини-карта (CARTO/OpenStreetMap) */
+/* название места по координатам (BigDataCloud, без ключа) и мини-карта (OpenStreetMap; плитки 12-го уровня по 128px — чётко на iPhone) */
 async function placeName(){const L=st.loc,l=lang();if(L.name!=="Моё местоположение")return "";L.place=L.place||{};if(L.place[l])return L.place[l];
  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${L.lat}&longitude=${L.lng}&localityLanguage=${l}`,{signal:ac.signal});clearTimeout(tm);if(!r.ok)return "";
   const d=await r.json(),c=d.city||d.locality||d.principalSubdivision||"",n=[c,d.countryName].filter(Boolean).join(l==="ar"?"، ":", ");if(!n)return "";if(st.loc===L){L.place[l]=n;save()}return n}catch(e){return ""}}
 function drawMap(){const e=$("lmap"),L=st.loc;if(!e)return;if(L.lat==null||!navigator.onLine){e.hidden=true;return}
- const z=11,n=256*2**z,px=(L.lng+180)/360*n,sl=Math.sin(L.lat*Math.PI/180),py=(.5-Math.log((1+sl)/(1-sl))/(4*Math.PI))*n;let h="";
- for(let tx=Math.floor((px-260)/256);tx<=Math.floor((px+260)/256);tx++)for(let ty=Math.floor((py-80)/256);ty<=Math.floor((py+80)/256);ty++){const m=2**z,wx=((tx%m)+m)%m;const sd="abcd"[(wx+ty)%4];h+=`<img alt="" src="https://${sd}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${wx}/${ty}@2x.png" data-o="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" style="left:calc(50% + ${Math.round(tx*256-px)}px);top:calc(50% + ${Math.round(ty*256-py)}px)" onload="this.closest('.lmap').hidden=false" onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}">`}
- e.innerHTML=h+'<svg class="lpin" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31s10-10.2 10-18A10 10 0 0 0 2 13c0 7.8 10 18 10 18z" fill="#e5484d" stroke="#fff" stroke-width="2"/><circle cx="12" cy="13" r="3.6" fill="#fff"/></svg><small class="latt">© OpenStreetMap · © CARTO</small>';e.hidden=true}
+ const z=12,n=256*2**z,px=(L.lng+180)/360*n/2,sl=Math.sin(L.lat*Math.PI/180),py=(.5-Math.log((1+sl)/(1-sl))/(4*Math.PI))*n/2,m=2**z;let h="";
+ for(let tx=Math.floor((px-260)/128);tx<=Math.floor((px+260)/128);tx++)for(let ty=Math.floor((py-80)/128);ty<=Math.floor((py+80)/128);ty++){const wx=((tx%m)+m)%m;h+=`<img alt="" src="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" style="left:calc(50% + ${Math.round(tx*128-px)}px);top:calc(50% + ${Math.round(ty*128-py)}px)" onload="this.closest('.lmap').hidden=false">`}
+ e.innerHTML=h+'<svg class="lpin" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31s10-10.2 10-18A10 10 0 0 0 2 13c0 7.8 10 18 10 18z" fill="#e5484d" stroke="#fff" stroke-width="2"/><circle cx="12" cy="13" r="3.6" fill="#fff"/></svg><small class="latt">© OpenStreetMap</small>';e.hidden=true}
 function locUi(){$("alon").checked=st.al!==false;$("lcur").textContent=cityL(st.loc.name);$("city").hidden=true;drawMap();if(st.loc.name==="Моё местоположение"&&!(st.loc.place&&st.loc.place[lang()]))placeName().then(n=>{if(n)$("lcur").textContent=n});$("city").innerHTML='<option value="">'+tx("pick_city")+'</option>'+CITIES.map((c,i)=>`<option value="${i}">${cityL(c[0])}</option>`).join("")}
 $("pt").onclick=()=>{locUi();$("lst").textContent="";$("sbg").hidden=false};
 $("sbg").onclick=e=>{if(e.target===$("sbg"))$("sbg").hidden=true};$("lx").onclick=()=>$("sbg").hidden=true;
