@@ -85,6 +85,10 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
 .lmap img{position:absolute;width:128px;height:128px;max-width:none;pointer-events:none}.lpin{position:absolute;left:50%;top:50%;width:24px;height:32px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #0005)}
 .latt{position:absolute;right:6px;bottom:3px;font-size:9px;color:#333;background:#fffb;padding:0 4px;border-radius:4px}
 @media (min-width:440px) and (max-width:480px) and (max-height:720px) and (orientation:portrait){.sbg{align-items:flex-start;padding-top:165px}.sbg>.sheet,.sbg>.qrt{max-height:calc(100dvh - 180px)}}
+.vsel{background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:8px;box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 22%,transparent)}
+.bmbar{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;z-index:35;box-sizing:border-box;padding:12px;border-radius:20px;background:color-mix(in srgb,var(--bg) 88%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 10px 30px #0003;display:flex;flex-direction:column;gap:10px}
+.bmt{display:flex;align-items:center;gap:10px;font-size:15px}.bmt svg{width:20px;height:20px;flex:none}
+.bmbt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.bmbt button{min-height:44px;font-size:14px;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bmo{background:var(--ink);color:var(--bg);font-weight:600}
 </style>
 </head>
 <body>
@@ -117,6 +121,7 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
   <svg class="aart" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#000"><rect x="0" y="170" width="400" height="30"/><rect x="110" y="120" width="180" height="50"/><path d="M130 120a70 62 0 0 1 140 0z"/><rect x="198" y="46" width="4" height="14"/><rect x="40" y="70" width="18" height="100"/><path d="M38 70l11-22 11 22z"/><rect x="342" y="70" width="18" height="100"/><path d="M340 70l11-22 11 22z"/></g></svg>
 </div>
 <div id="toast" role="status"></div>
+<div class="bmbar" id="bmbar" hidden><div class="bmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="bmt"></span></div><div class="bmbt"><button id="bmc"></button><button id="bmo"></button></div></div>
 <div class="sbg" id="qrbg" hidden><div class="qrt"><b id="qrname"></b><div id="qrimg"></div><p id="qrcap"></p><small id="qrurl"></small><button id="qrx"></button></div></div>
 <div class="sbg" id="insbg" hidden><div class="sheet"><div class="insh"><img src="apple-touch-icon.png" alt=""><b id="inst"></b></div><div class="sub" id="inss" style="margin-top:10px"></div><ol class="insl" id="insl"></ol><div class="sub" id="insn"></div><button id="insb" hidden></button><button id="insok"></button></div></div>
 <div class="sbg" id="lpbg" hidden><div class="sheet" dir="ltr"><div class="lpt"><span>Выберите язык</span><span>Choose language</span><span lang="ar">اختر اللغة</span></div><div class="lpb"><button data-l="ru">Русский</button><button data-l="en">English</button><button data-l="ar" lang="ar">العربية</button></div></div></div>
@@ -130,11 +135,11 @@ const CTL={en:"Moscow|Saint Petersburg|Kazan|Makhachkala|Grozny|Nalchik|Ufa|Yeka
 const LN={ru:"Русский",en:"English",ar:"العربية"};
 const I={ru:{
 title:"Коран",surah:n=>"Сура "+n,a_sel:"Сура",a_pt:"Следующий намаз",a_pal:"Цвет фона",a_tr:"Перевод",a_bm:"Закладка",a_as:"Автопрокрутка",tmr_t:"Нажмите, чтобы остановить",prev:"‹ Назад",next:"Далее ›",
-hint:"Размер шрифта: сведите или разведите два пальца. Кнопка RU включает перевод под каждым аятом. Нажмите на аят — он станет закладкой, при следующем открытии страница вернётся к нему.<br>Текст и шрифт: Комплекс имени короля Фахда (KFGQPC), риваят Хафс. Перевод: Эльмир Кулиев (Tanzil.net).",
+hint:"Размер шрифта: сведите или разведите два пальца. Кнопка RU включает перевод под каждым аятом. Нажмите на аят и подтвердите — он станет закладкой, при следующем открытии страница вернётся к нему.<br>Текст и шрифт: Комплекс имени короля Фахда (KFGQPC), риваят Хафс. Перевод: Эльмир Кулиев (Tanzil.net).",
 pt_title:"Время намаза",det:"Определить местоположение",det_s:"Определить",altest_s:"Пример",a_city:"Город",alset:"Напоминание на весь экран",altest:"Показать пример",close:"Закрыть",lang_l:"Язык",share_l:"Поделиться приложением",sh_link:"Ссылкой",sh_qr:"QR-код",
 as_sub:"Выберите, за сколько прочитать текущую суру:",min:n=>n+" мин",as_sub2:"Или двигайте бегунок: от 0 до 10. На 0 прокрутка выключена.",a_spd:"Скорость автопрокрутки",al_title:"Время намаза",ok:"Хорошо",
 pal:["Белый","Кремовый","Мятный","Небесный","Сепия","Серый","Ночной","Чёрный"],custom:"Свой цвет",juz:n=>"Джуз "+n,juzEnd:n=>"Конец "+n+"-го джуза",hru:(n,nm,c)=>"Сура "+n+" · "+nm+" · аятов: "+c,
-bm_off:"Закладка снята",bm_on:(n,v)=>"Закладка сохранена: сура "+n+", аят "+v,bm_go:(n,v)=>"Закладка: сура "+n+", аят "+v,bm_hint:"Нажмите на аят, чтобы поставить закладку",
+bm_off:"Закладка снята",bm_on:(n,v)=>"Закладка сохранена: сура "+n+", аят "+v,bm_go:(n,v)=>"Закладка: сура "+n+", аят "+v,bm_hint:"Нажмите на аят, чтобы поставить закладку",bm_lbl:(n,v)=>"Сура "+n+", аят "+v,bm_set:"Поставить закладку",bm_rm:"Убрать закладку",cancel:"Отмена",
 pn:{fajr:"Фаджр",dhuhr:"Зухр",asr:"Аср",maghrib:"Магриб",isha:"Иша"},reload:"Обновляем…",tm_end:"Время чтения вышло",left:s=>"Осталось "+s,near:n=>" (ближайший город: "+n+")",pick_city:"Выбрать город",pt_for:c=>"Время намаза для: "+c,
 detecting:"Определяем…",geo_na:"Геолокация недоступна. Выберите город из списка.",myloc:"Моё местоположение",geo_ok:"Место определено, время намаза пересчитано",geo_at:n=>"Определено: "+n,geo_err:d=>"Не удалось определить ("+(d?"доступ запрещён":"геолокация недоступна")+"). Выберите город из списка.",
 sura_end:"Конец суры",as_off:"Автопрокрутка выключена",est:m=>"Осталось в суре примерно "+m+" мин при этой скорости",scroll_off:"Прокрутка выключена",timer:m=>"Таймер: "+m+" мин",fs:v=>"Размер шрифта: "+v,
@@ -144,11 +149,11 @@ ios:["Нажмите «Поделиться» в Safari (если кнопки �
 and:["Нажмите «⋮» вверху справа","Выберите «Добавить на главный экран» или «Установить приложение»","Нажмите «Установить»"],and_note:"Если таких пунктов нет — откройте эту ссылку в Chrome.",and_btn:"Установить",ins_ok:"Понятно"},
 en:{
 title:"Quran",surah:n=>"Surah "+n,a_sel:"Surah",a_pt:"Next prayer",a_pal:"Background color",a_tr:"Translation",a_bm:"Bookmark",a_as:"Auto-scroll",tmr_t:"Tap to stop",prev:"‹ Back",next:"Next ›",
-hint:"Font size: pinch with two fingers. The RU button shows the Russian translation under each verse. Tap a verse to bookmark it — next time the page will return to it.<br>Text and font: King Fahd Complex (KFGQPC), Hafs narration. Translation: Elmir Kuliev (Tanzil.net).",
+hint:"Font size: pinch with two fingers. The RU button shows the Russian translation under each verse. Tap a verse and confirm to bookmark it — next time the page will return to it.<br>Text and font: King Fahd Complex (KFGQPC), Hafs narration. Translation: Elmir Kuliev (Tanzil.net).",
 pt_title:"Prayer times",det:"Detect my location",det_s:"Detect",altest_s:"Example",a_city:"City",alset:"Full-screen reminder",altest:"Show example",close:"Close",lang_l:"Language",share_l:"Share the app",sh_link:"Link",sh_qr:"QR code",
 as_sub:"Choose how long to read the current surah:",min:n=>n+" min",as_sub2:"Or move the slider from 0 to 10. At 0 scrolling is off.",a_spd:"Auto-scroll speed",al_title:"Prayer time",ok:"OK",
 pal:["White","Cream","Mint","Sky","Sepia","Grey","Night","Black"],custom:"Custom color",juz:n=>"Juz "+n,juzEnd:n=>"End of Juz "+n,hru:(n,nm,c)=>"Surah "+n+" · "+nm+" · "+c+" verses",
-bm_off:"Bookmark removed",bm_on:(n,v)=>"Bookmark saved: surah "+n+", verse "+v,bm_go:(n,v)=>"Bookmark: surah "+n+", verse "+v,bm_hint:"Tap a verse to set a bookmark",
+bm_off:"Bookmark removed",bm_on:(n,v)=>"Bookmark saved: surah "+n+", verse "+v,bm_go:(n,v)=>"Bookmark: surah "+n+", verse "+v,bm_hint:"Tap a verse to set a bookmark",bm_lbl:(n,v)=>"Surah "+n+", verse "+v,bm_set:"Set bookmark",bm_rm:"Remove bookmark",cancel:"Cancel",
 pn:{fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"},reload:"Updating…",tm_end:"Reading time is up",left:s=>s+" left",near:n=>" (nearest city: "+n+")",pick_city:"Choose a city",pt_for:c=>"Prayer times for: "+c,
 detecting:"Detecting…",geo_na:"Location is unavailable. Choose a city from the list.",myloc:"My location",geo_ok:"Location found, prayer times updated",geo_at:n=>"Location: "+n,geo_err:d=>"Could not detect location ("+(d?"access denied":"location unavailable")+"). Choose a city from the list.",
 sura_end:"End of surah",as_off:"Auto-scroll off",est:m=>"About "+m+" min left in this surah at this speed",scroll_off:"Scrolling is off",timer:m=>"Timer: "+m+" min",fs:v=>"Font size: "+v,
@@ -158,11 +163,11 @@ ios:["Tap “Share” in Safari (if you don’t see it, tap “•••” firs
 and:["Tap “⋮” at the top right","Choose “Add to Home screen” or “Install app”","Tap “Install”"],and_note:"If you don’t see these items, open this link in Chrome.",and_btn:"Install",ins_ok:"Got it"},
 ar:{
 title:"القرآن الكريم",surah:n=>"سورة "+ad(n),a_sel:"السورة",a_pt:"الصلاة القادمة",a_pal:"لون الخلفية",a_tr:"الترجمة",a_bm:"العلامة",a_as:"التمرير التلقائي",tmr_t:"اضغط للإيقاف",prev:"السابق",next:"التالي",
-hint:"حجم الخط: قرّب أو باعد بين إصبعين. زر RU يعرض الترجمة الروسية تحت كل آية. اضغط على آية لتصبح علامة، وستعود الصفحة إليها عند الفتح التالي.<br>النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص. الترجمة: إلمير كولييف (Tanzil.net).",
+hint:"حجم الخط: قرّب أو باعد بين إصبعين. زر RU يعرض الترجمة الروسية تحت كل آية. اضغط على آية وأكّد لتصبح علامة، وستعود الصفحة إليها عند الفتح التالي.<br>النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص. الترجمة: إلمير كولييف (Tanzil.net).",
 pt_title:"مواقيت الصلاة",det:"تحديد موقعي",det_s:"تحديد",altest_s:"مثال",a_city:"المدينة",alset:"تنبيه بملء الشاشة",altest:"عرض مثال",close:"إغلاق",lang_l:"اللغة",share_l:"مشاركة التطبيق",sh_link:"رابط",sh_qr:"رمز QR",
 as_sub:"اختر مدة قراءة السورة الحالية:",min:n=>ad(n)+" د",as_sub2:"أو حرّك المؤشر من ٠ إلى ١٠. عند ٠ يتوقف التمرير.",a_spd:"سرعة التمرير التلقائي",al_title:"حان وقت الصلاة",ok:"حسنًا",
 pal:["أبيض","كريمي","نعناعي","سماوي","بني فاتح","رمادي","ليلي","أسود"],custom:"لون مخصص",juz:n=>"الجزء "+ad(n),juzEnd:n=>"نهاية الجزء "+ad(n),hru:(n,nm,c)=>"السورة "+ad(n)+" · آياتها "+ad(c),
-bm_off:"أُزيلت العلامة",bm_on:(n,v)=>"حُفظت العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_go:(n,v)=>"العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_hint:"اضغط على آية لوضع علامة",
+bm_off:"أُزيلت العلامة",bm_on:(n,v)=>"حُفظت العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_go:(n,v)=>"العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_hint:"اضغط على آية لوضع علامة",bm_lbl:(n,v)=>"سورة "+ad(n)+"، آية "+ad(v),bm_set:"وضع علامة",bm_rm:"إزالة العلامة",cancel:"إلغاء",
 pn:{fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"},reload:"جارٍ التحديث…",tm_end:"انتهى وقت القراءة",left:s=>"المتبقي "+s,near:n=>" (أقرب مدينة: "+n+")",pick_city:"اختر مدينة",pt_for:c=>"مواقيت الصلاة في: "+c,
 detecting:"جارٍ التحديد…",geo_na:"تحديد الموقع غير متاح. اختر مدينة من القائمة.",myloc:"موقعي",geo_ok:"تم تحديد الموقع وتحديث مواقيت الصلاة",geo_at:n=>"تم التحديد: "+n,geo_err:d=>"تعذّر تحديد الموقع ("+(d?"تم رفض الإذن":"الموقع غير متاح")+"). اختر مدينة من القائمة.",
 sura_end:"نهاية السورة",as_off:"تم إيقاف التمرير التلقائي",est:m=>"يتبقى في السورة نحو "+ad(m)+" د بهذه السرعة",scroll_off:"التمرير متوقف",timer:m=>"المؤقت: "+ad(m)+" د",fs:v=>"حجم الخط: "+ad(v),
@@ -189,7 +194,7 @@ const jzDiv=(n,k)=>{const i=JZ.findIndex(([s,v])=>s===n&&v===k+1);if(i<1)return 
 function juzNow(){const lim=document.querySelector(".top").getBoundingClientRect().bottom;let k=0;for(const e of document.querySelectorAll(".v")){if(e.getBoundingClientRect().bottom>lim){k=+e.dataset.i;break}}$("juz").textContent=juzTxt(st.n,k)}
 function theme(){const r=document.documentElement;r.style.setProperty("--bg",st.bg);r.style.setProperty("--ink",lum(st.bg)<.45?"#f1f1f1":"#111");r.style.setProperty("--fs",st.fs+"px");$("tc").content=st.bg}
 let lastN=st.n;
-function render(top){if(st.n!==lastN||top){lastN=st.n;apStop();if(st.sp){st.sp=0;save()}}
+function render(top){try{bmHide()}catch(e){}if(st.n!==lastN||top){lastN=st.n;apStop();if(st.sp){st.sp=0;save()}}
   const ks=keys();if(!Q[st.n])st.n=ks[0];const v=Q[st.n],nm=NM[st.n]||["Сура "+st.n,""],i=ks.indexOf(st.n);
   $("sln").textContent=tx("surah",st.n)+" ▾";bmUi();$("sel").innerHTML=ks.map(n=>`<option value="${n}"${n===st.n?" selected":""}>${lang()==="ar"?ad(n):n}. ${nmL(n)}</option>`).join("");
   $("bis").textContent=(st.n===1||st.n===9)?"":(BH[st.n]||BIS);$("har").textContent=nm[1]?"سورة "+nm[1]:"";$("hru").textContent=tx("hru",st.n,nmL(st.n),v.length);
@@ -208,7 +213,14 @@ $("trb").onclick=()=>{st.tr=!st.tr;render()};
 $("pal").onclick=()=>$("palbox").classList.toggle("on");
 document.addEventListener("click",e=>{if(!$("palbox").classList.contains("on"))return;if(e.target.closest&&e.target.closest("#pal"))return;$("palbox").classList.remove("on")});
 $("palbox").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-c]");if(!b)return;st.bg=b.dataset.c;render()};
-$("text").onclick=e=>{const s=e.target.closest(".v");if(!s)return;const k=+s.dataset.i,rm=st.mark&&st.mark.n===st.n&&st.mark.v===k;st.mark=rm?null:{n:st.n,v:k};toast(rm?tx("bm_off"):tx("bm_on",st.n,k+1));render()};
+/* закладка: касание аята → подсветка и плашка с подтверждением */
+let bmSel=null,bmTm=0;
+function bmHide(){clearTimeout(bmTm);if(bmSel&&bmSel.el)bmSel.el.classList.remove("vsel");bmSel=null;$("bmbar").hidden=true}
+function bmAsk(el,k){bmHide();bmSel={el,k,n:st.n};el.classList.add("vsel");const has=st.mark&&st.mark.n===st.n&&st.mark.v===k;
+ $("bmt").textContent=tx("bm_lbl",st.n,k+1);$("bmo").textContent=tx(has?"bm_rm":"bm_set");$("bmc").textContent=tx("cancel");$("bmbar").hidden=false;bmTm=setTimeout(bmHide,6000)}
+$("text").onclick=e=>{const s=e.target.closest(".v");if(!s){bmHide();return}const k=+s.dataset.i;if(bmSel&&bmSel.el===s){bmHide();return}bmAsk(s,k)};
+$("bmc").onclick=bmHide;
+$("bmo").onclick=()=>{if(!bmSel)return;const{k,n}=bmSel,rm=st.mark&&st.mark.n===n&&st.mark.v===k;st.mark=rm?null:{n,v:k};bmHide();toast(rm?tx("bm_off"):tx("bm_on",n,k+1));render()};
 const CITIES=[["Москва",55.7558,37.6173,"Europe/Moscow"],["Санкт-Петербург",59.9343,30.3351,"Europe/Moscow"],["Казань",55.7887,49.1221,"Europe/Moscow"],["Махачкала",42.9849,47.5047,"Europe/Moscow"],["Грозный",43.318,45.6949,"Europe/Moscow"],["Нальчик",43.4981,43.6189,"Europe/Moscow"],["Уфа",54.7388,55.9721,"Asia/Yekaterinburg"],["Екатеринбург",56.8389,60.6057,"Asia/Yekaterinburg"],["Новосибирск",55.0084,82.9357,"Asia/Novosibirsk"],["Ташкент",41.2995,69.2401,"Asia/Tashkent"],["Алматы",43.222,76.8512,"Asia/Almaty"],["Баку",40.4093,49.8671,"Asia/Baku"],["Стамбул",41.0082,28.9784,"Europe/Istanbul"],["Каир",30.0444,31.2357,"Africa/Cairo"],["Дубай",25.2048,55.2708,"Asia/Dubai"],["Мекка",21.3891,39.8579,"Asia/Riyadh"],["Медина",24.4709,39.6122,"Asia/Riyadh"],["Лондон",51.5072,-0.1276,"Europe/London"],["Берлин",52.52,13.405,"Europe/Berlin"]];
 if(!st.loc){let l=null;try{l=JSON.parse(localStorage.getItem("fajr")||"{}").loc}catch(e){}st.loc=l&&l.lat!=null?l:{name:"Москва",lat:55.7558,lng:37.6173,tz:"Europe/Moscow"}}
 const PN={fajr:"Фаджр",dhuhr:"Зухр",asr:"Аср",maghrib:"Магриб",isha:"Иша"},PL=["fajr","dhuhr","asr","maghrib","isha"];
@@ -237,10 +249,10 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261204141500";
+const BUILD="20261204151700";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
-const updBlocked=()=>document.hidden||ap||["sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
+const updBlocked=()=>document.hidden||ap||["bmbar","sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
 async function updApply(){if(updBlocked())return;updReady=false;try{savePos()}catch(e){}try{save()}catch(e){}toast(tx("reload"));location.reload()}
 async function chkUpd(){if(updReady){updApply();return}if(updBusy||!/github\.io$/.test(location.hostname))return;updBusy=true;
  try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===BUILD)return;
@@ -368,7 +380,7 @@ function setLang(l){st.lang=l;st.langSet=1;save();applyLang()}
 function applyLang(){const l=lang(),rtl=l==="ar";document.documentElement.lang=l;document.title=tx("title");
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tx(e.dataset.t));document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",tx(e.dataset.ta)));
  $("tmr").title=tx("tmr_t");$("hint").innerHTML=tx("hint");
- document.querySelectorAll(".sheet,.hint,#alrt").forEach(e=>e.dir=rtl?"rtl":"ltr");
+ document.querySelectorAll(".sheet,.hint,#alrt,#bmbar").forEach(e=>e.dir=rtl?"rtl":"ltr");
  document.querySelectorAll("#asbg .tp button").forEach(b=>b.textContent=tx("min",+b.dataset.m));
  document.querySelectorAll("#lseg [data-l],#lpbg [data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
  if(!$("insbg").hidden)insUi();if(!$("sbg").hidden)locUi();render();tickP()}
