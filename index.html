@@ -217,12 +217,17 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-function reloadNow(){try{save()}catch(e){}toast(t("reload"));const u=new URL(location.href);u.searchParams.set("_",Date.now());location.replace(u.toString())}
-let pyS=null;
-document.addEventListener("touchstart",e=>{pyS=(e.touches.length===1&&scrollY<=0&&!ap)?e.touches[0].clientY:null},{passive:true});
-document.addEventListener("touchmove",e=>{if(pyS==null)return;if(e.touches.length>1){pyS=null;return}if(e.touches[0].clientY-pyS>90){pyS=null;reloadNow()}},{passive:true});
-document.addEventListener("touchend",()=>{pyS=null},{passive:true});
-document.addEventListener("touchcancel",()=>{pyS=null},{passive:true});
+const BUILD="20261204120000";
+/* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
+let updBusy=false,updReady=false;
+const updBlocked=()=>document.hidden||ap||["sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
+async function updApply(){if(updBlocked())return;updReady=false;try{savePos()}catch(e){}try{save()}catch(e){}toast(t("reload"));location.reload()}
+async function chkUpd(){if(updReady){updApply();return}if(updBusy||!/github\.io$/.test(location.hostname))return;updBusy=true;
+ try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===BUILD)return;
+  const p=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(!p.ok)return;const b=await p.blob();if(!(await b.text()).includes('BUILD="'+v+'"'))return;
+  if(window.caches){const base=new URL("./",location.href).href;for(const k of await caches.keys()){if(!k.startsWith("quran-"))continue;const c=await caches.open(k),h={headers:{"Content-Type":"text/html; charset=utf-8"}};await c.put(base,new Response(b,h));await c.put(base+"index.html",new Response(b,h))}}
+  updReady=true;updApply()}catch(e){}finally{updBusy=false}}
+setInterval(chkUpd,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(chkUpd,1500)});
 $("ax").onclick=()=>{$("alrt").hidden=true;clearTimeout(alT)};
 $("alon").onchange=e=>{st.al=e.target.checked;save()};
 $("altest").onclick=()=>{$("sbg").hidden=true;showAlert(nextP().k,Date.now())};
