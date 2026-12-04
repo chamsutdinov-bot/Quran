@@ -76,7 +76,7 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
 #sbg .sec{margin-top:8px;padding-top:8px}#sbg .sub{margin:0 0 4px;font-size:.8rem}
 #sbg .seg3,#sbg .shr{gap:6px;margin:0}#sbg .seg3 button,#sbg .shr button{min-height:36px;height:36px;font-size:14px;border-radius:12px}#sbg .shr svg{width:18px;height:18px}
 .qrt{width:min(100%,270px);padding:16px;border-radius:22px}.qrt b{font-size:1.05rem;margin-bottom:8px}#qrimg svg{max-width:190px}.qrt p{font-size:.85rem;margin-top:8px}.qrt small{font-size:.75rem}.qrt button{min-height:38px;margin-top:12px}
-@media (orientation:landscape) and (max-height:500px){#insbg .sheet{max-width:660px;padding:12px 16px}.insh img{width:40px;height:40px;border-radius:10px}.insh b{font-size:1rem}#inss{display:none}
+@media (orientation:landscape) and (max-height:500px){.lmap{display:none!important}#insbg .sheet{max-width:660px;padding:12px 16px}.insh img{width:40px;height:40px;border-radius:10px}.insh b{font-size:1rem}#inss{display:none}
 .insl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.insl li{flex-wrap:wrap;align-items:center;border:0;padding:4px 0;font-size:14px;gap:6px}.insl li>span:last-child{flex-basis:100%}.ini{width:32px;height:32px}
 #insn{font-size:.78rem}#insok,#insb{min-height:38px;margin-top:4px}
 .qrt{width:min(100%,460px);display:grid;grid-template-columns:150px 1fr;gap:4px 16px;align-items:center;text-align:start}.qrt b{grid-column:2;grid-row:1;margin:0}#qrimg{grid-column:1;grid-row:1/span 4}#qrimg svg{max-width:150px}.qrt p,.qrt small{grid-column:2;margin:0}.qrt button{grid-column:2;margin-top:6px}}
@@ -236,7 +236,7 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261204123000";
+const BUILD="20261204124000";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 const updBlocked=()=>document.hidden||ap||["sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
