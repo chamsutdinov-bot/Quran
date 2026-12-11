@@ -329,7 +329,7 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261211060000";
+const BUILD="20261211061500";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 const updBlocked=()=>document.hidden||ap||["bmbar","sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
@@ -396,12 +396,18 @@ $("bmb").onclick=()=>{if(!st.mark){toast(tx("bm_hint"));return}const m=st.mark;i
 /* 11.12.2026: место запоминаем точно — аят и сдвиг внутри него (длинный аят больше не отбрасывает к своему началу) */
 const PREF=100;function savePos(){for(const e of document.querySelectorAll(".v")){const r=e.getBoundingClientRect();if(r.bottom>PREF){st.pos={n:st.n,v:+e.dataset.i,o:Math.round(PREF-r.top),f:st.fs};save();return}}}
 let spT=0,rsUntil=0;addEventListener("scroll",()=>{clearTimeout(spT);if(Date.now()<rsUntil)return;spT=setTimeout(savePos,350)},{passive:true});
-/* 11.12.2026: iPhone при возврате в приложение откатывает прокрутку, сделанную кнопкой (переход к закладке), на прежнее место.
-   Поэтому при возврате сверяем место с сохранённым и, если его сдвинули, ставим обратно (пока человек сам не коснулся экрана). */
-function posMoved(){const p=st.pos;if(!p||p.n!==st.n||typeof p.o!=="number")return false;const el=document.querySelector('.v[data-i="'+p.v+'"]');if(!el)return false;const o=p.o*(st.fs/(p.f||st.fs));return Math.abs(el.getBoundingClientRect().top+o-PREF)>24}
-let hidPos=null;function resumeFix(){clearTimeout(spT);if(hidPos){st.pos=hidPos;save()}rsUntil=Date.now()+1600;let stop=false;const t=()=>{stop=true;rsUntil=0};document.addEventListener("touchstart",t,{passive:true,once:true});
- [0,80,200,400,700,1100,1500].forEach(d=>setTimeout(()=>{if(!stop&&posMoved())restorePos()},d))}
-document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(spT);savePos();hidPos=st.pos}else resumeFix()});addEventListener("pagehide",savePos);addEventListener("pageshow",e=>{if(e.persisted)resumeFix()});
+/* 11.12.2026: iPhone при возврате в приложение откатывает прокрутку, сделанную программой (закладка, автопрокрутка, восстановление),
+   к последней прокрутке пальцем — и не всегда сообщает об этом странице. Поэтому при возврате место ставится заново принудительно
+   (сдвиг на 1 px и обратно заставляет iPhone реально прокрутить), несколько раз за 1,5 сек, пока человек сам не коснулся экрана. */
+let hidPos=null;
+function posY(p){const el=document.querySelector('.v[data-i="'+p.v+'"]');if(!el)return null;const o=(typeof p.o==="number"?p.o:0)*(st.fs/(p.f||st.fs));return Math.max(0,Math.round(scrollY+el.getBoundingClientRect().top+o-PREF))}
+function forceTo(y){const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);y=Math.min(y,max);scrollTo(0,y>0?y-1:y+1);scrollTo(0,y)}
+function resumeFix(){clearTimeout(spT);const p=hidPos||st.pos;if(!p||p.n!==st.n)return;st.pos=p;try{save()}catch(e){}
+ const wasAp=ap;if(ap){try{apStop()}catch(e){}}
+ rsUntil=Date.now()+1700;let stop=false;document.addEventListener("touchstart",()=>{stop=true;rsUntil=0},{passive:true,once:true});
+ [0,60,150,300,600,1000,1500].forEach(d=>setTimeout(()=>{if(stop)return;const y=posY(p);if(y!=null)forceTo(y)},d));
+ if(wasAp)setTimeout(()=>{if(!ap&&st.sp)apStart()},1700)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(spT);savePos();hidPos=st.pos}else resumeFix()});addEventListener("pagehide",()=>{savePos();hidPos=st.pos});addEventListener("pageshow",e=>{if(e.persisted)resumeFix()});
 function restorePos(){const p=st.pos&&st.pos.n===st.n?st.pos:(st.mark&&st.mark.n===st.n?st.mark:null);if(!p)return;const el=document.querySelector('.v[data-i="'+p.v+'"]');if(!el)return;if(p===st.pos&&typeof p.o==="number"){const o=p.o*(st.fs/(p.f||st.fs));scrollTo(0,Math.max(0,scrollY+el.getBoundingClientRect().top+o-PREF))}else{el.scrollIntoView({block:"start"});scrollBy(0,-90)}}
 function setFs(v){v=Math.max(20,Math.min(72,Math.round(v)));if(v===st.fs)return;st.fs=v;theme();save();toast(tx("fs",v))}
 let pd=0,pf=0,ey=null,ef=0;
