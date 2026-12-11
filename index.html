@@ -329,7 +329,7 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261211054000";
+const BUILD="20261211055000";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 const updBlocked=()=>document.hidden||ap||["bmbar","sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
@@ -478,7 +478,9 @@ $("shl").querySelector(".shi").innerHTML=IC.link;$("shq").querySelector(".shi").
 /* 10.12.2026: счётчик для «Ключей» — раз за запуск, через 4 сек: id устройства и открыт ли с иконки (установлен) */
 try{if(/github\.io$/.test(location.hostname)&&!sessionStorage.getItem("qr_vs"))setTimeout(()=>{try{let id=localStorage.getItem("qr_vid");if(!id){id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("qr_vid",id)}sessionStorage.setItem("qr_vs","1");fetch("https://ntfy.sh/qrv-2078d9574d426166",{method:"POST",body:JSON.stringify({v:id,i:isSA()?1:0}),keepalive:true}).catch(()=>{})}catch(e){}},4000)}catch(e){}
 applyLang();
-const t0=Date.now();let touched=false;document.addEventListener("touchstart",()=>{touched=true},{passive:true,once:true});restorePos();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!touched&&Date.now()-t0<2500)restorePos()});
+/* 11.12.2026: браузер сам не возвращает старую прокрутку (она сбивала место) — ставим место сами, и ещё раз, когда всё догрузилось */
+try{history.scrollRestoration="manual"}catch(e){}
+const t0=Date.now();let touched=false;document.addEventListener("touchstart",()=>{touched=true},{passive:true,once:true});restorePos();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!touched&&Date.now()-t0<4000)restorePos()});addEventListener("load",()=>{if(!touched)restorePos();setTimeout(()=>{if(!touched)restorePos()},300)});addEventListener("pageshow",e=>{if(e.persisted&&!touched)restorePos()});
 if(!st.langSet)lpShow();else if(needIns())insShow();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
