@@ -335,10 +335,12 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261214193000";
+const BUILD="20261214192500";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
-const updBlocked=()=>document.hidden||ap||["tfbg","bmbar","sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
+/* 14.12.2026: обновление не перезагружает страницу, пока человек листает или трогает экран (ждёт 8 сек тишины) — иначе текст «дёргается» */
+let lastAct=0;["touchstart","touchmove","scroll","wheel"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
+const updBlocked=()=>document.hidden||ap||Date.now()-lastAct<8000||["tfbg","bmbar","sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
 async function updApply(){if(updBlocked())return;updReady=false;try{savePos()}catch(e){}try{save()}catch(e){}toast(tx("reload"));location.reload()}
 async function chkUpd(){if(updReady){updApply();return}if(updBusy||!/github\.io$/.test(location.hostname))return;updBusy=true;
  try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===BUILD)return;
