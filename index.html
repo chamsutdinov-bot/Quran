@@ -91,6 +91,8 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
 .bmbt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.bmbt button{min-height:36px;height:36px;border-radius:11px;font-size:13px;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bmo{background:var(--ink);color:var(--bg);font-weight:600}
 .tl .vtr{font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:max(16px,calc(var(--fs)*.54));line-height:1.5;font-weight:600;margin-top:8px;overflow-wrap:anywhere}
 .tl2 .vt{opacity:.62}
+.tfb{display:inline-flex;align-items:center;vertical-align:super;margin-left:6px;min-height:0;height:20px;padding:0 7px;border-radius:10px;font:600 11px/20px "Inter",system-ui,sans-serif;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);opacity:.85;cursor:pointer}
+#tfbg{z-index:45}.tfs{max-width:560px}.tfbody{font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.6;white-space:pre-line;overflow-y:auto;max-height:calc(100dvh - 200px);margin-top:6px;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -123,6 +125,7 @@ html,body{width:100%}main{width:100%;max-width:none;margin:0;padding:12px calc(e
   <svg class="aart" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#000"><rect x="0" y="170" width="400" height="30"/><rect x="110" y="120" width="180" height="50"/><path d="M130 120a70 62 0 0 1 140 0z"/><rect x="198" y="46" width="4" height="14"/><rect x="40" y="70" width="18" height="100"/><path d="M38 70l11-22 11 22z"/><rect x="342" y="70" width="18" height="100"/><path d="M340 70l11-22 11 22z"/></g></svg>
 </div>
 <div id="toast" role="status"></div>
+<div class="sbg" id="tfbg" hidden><div class="sheet tfs"><div class="csh"><b id="tft"></b><button id="tfx" class="pill"></button></div><div class="sub" id="tfr"></div><div class="tfbody" id="tfbody"></div><div class="sub" id="tfs" style="margin-top:8px"></div></div></div>
 <div class="bmbar" id="bmbar" hidden><div class="bmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="bmt"></span></div><div class="bmbt"><button id="bmc"></button><button id="bmo"></button></div></div>
 <div class="sbg" id="qrbg" hidden><div class="qrt"><b id="qrname"></b><div id="qrimg"></div><p id="qrcap"></p><small id="qrurl"></small><button id="qrx"></button></div></div>
 <div class="sbg" id="insbg" hidden><div class="sheet"><div class="insh"><img src="apple-touch-icon.png" alt=""><b id="inst"></b></div><div class="sub" id="inss" style="margin-top:10px"></div><ol class="insl" id="insl"></ol><div class="sub" id="insn"></div><button id="insb" hidden></button><button id="insok"></button></div></div>
@@ -141,7 +144,7 @@ hint:"Размер шрифта: сведите или разведите два
 pt_title:"Время намаза",det:"Определить местоположение",det_s:"Определить",src_uq:"Источник времени: Мекка (Умм аль-Кура)",src_mwl:"Источник времени: Всемирная исламская лига",altest_s:"Пример",a_city:"Город",alset:"Напоминание на весь экран",altest:"Показать пример",close:"Закрыть",lang_l:"Язык",share_l:"Поделиться приложением",sh_link:"Ссылкой",sh_qr:"QR-код",
 as_sub:"Выберите, за сколько прочитать текущую суру:",min:n=>n+" мин",as_sub2:"Или двигайте бегунок: от 0 до 10. На 0 прокрутка выключена.",a_spd:"Скорость автопрокрутки",al_title:"Время намаза",ok:"Хорошо",
 pal:["Белый","Кремовый","Мятный","Небесный","Сепия","Серый","Ночной","Чёрный"],custom:"Свой цвет",juz:n=>"Джуз "+n,juzEnd:n=>"Конец "+n+"-го джуза",hru:(n,nm,c)=>"Сура "+n+" · "+nm+" · аятов: "+c,
-bm_off:"Закладка снята",bm_on:(n,v)=>"Закладка сохранена: сура "+n+", аят "+v,bm_go:(n,v)=>"Закладка: сура "+n+", аят "+v,bm_hint:"Нажмите на аят, чтобы поставить закладку",bm_lbl:(n,v)=>"Сура "+n+", аят "+v,bm_set:"Поставить закладку",bm_rm:"Убрать закладку",cancel:"Отмена",
+bm_off:"Закладка снята",bm_on:(n,v)=>"Закладка сохранена: сура "+n+", аят "+v,bm_go:(n,v)=>"Закладка: сура "+n+", аят "+v,bm_hint:"Нажмите на аят, чтобы поставить закладку",bm_lbl:(n,v)=>"Сура "+n+", аят "+v,bm_set:"Поставить закладку",bm_rm:"Убрать закладку",cancel:"Отмена",tf_b:"тафсир",tf_a:"Толкование ас-Саади",tf_t:(n,v)=>"Тафсир ас-Саади · "+n+":"+v,tf_rng:(a,b)=>"Толкование к аятам "+a+"–"+b,tf_load:"Загружаю толкование…",tf_err:"Нет связи. Толкование загрузится, когда появится интернет — потом будет работать и без него.",tf_none:"К этому аяту отдельного толкования нет.",tf_src:"Тафсир ас-Саади, перевод Эльмира Кулиева",
 pn:{fajr:"Фаджр",dhuhr:"Зухр",asr:"Аср",maghrib:"Магриб",isha:"Иша"},reload:"Обновляем…",tm_end:"Время чтения вышло",left:s=>"Осталось "+s,near:n=>" (ближайший город: "+n+")",pick_city:"Выбрать город",pt_for:c=>"Время намаза для: "+c,
 detecting:"Определяем…",geo_na:"Геолокация недоступна. Выберите город из списка.",myloc:"Моё местоположение",geo_ok:"Место определено, время намаза пересчитано",geo_at:n=>"Определено: "+n,geo_err:d=>"Не удалось определить ("+(d?"доступ запрещён":"геолокация недоступна")+"). Выберите город из списка.",
 sura_end:"Конец суры",as_off:"Автопрокрутка выключена",est:m=>"Осталось в суре примерно "+m+" мин при этой скорости",scroll_off:"Прокрутка выключена",timer:m=>"Таймер: "+m+" мин",fs:v=>"Размер шрифта: "+v,
@@ -155,7 +158,7 @@ hint:"Font size: pinch with two fingers. The RU button: first tap shows the Russ
 pt_title:"Prayer times",det:"Detect my location",det_s:"Detect",src_uq:"Prayer time source: Makkah (Umm al-Qura)",src_mwl:"Prayer time source: Muslim World League",altest_s:"Example",a_city:"City",alset:"Full-screen reminder",altest:"Show example",close:"Close",lang_l:"Language",share_l:"Share the app",sh_link:"Link",sh_qr:"QR code",
 as_sub:"Choose how long to read the current surah:",min:n=>n+" min",as_sub2:"Or move the slider from 0 to 10. At 0 scrolling is off.",a_spd:"Auto-scroll speed",al_title:"Prayer time",ok:"OK",
 pal:["White","Cream","Mint","Sky","Sepia","Grey","Night","Black"],custom:"Custom color",juz:n=>"Juz "+n,juzEnd:n=>"End of Juz "+n,hru:(n,nm,c)=>"Surah "+n+" · "+nm+" · "+c+" verses",
-bm_off:"Bookmark removed",bm_on:(n,v)=>"Bookmark saved: surah "+n+", verse "+v,bm_go:(n,v)=>"Bookmark: surah "+n+", verse "+v,bm_hint:"Tap a verse to set a bookmark",bm_lbl:(n,v)=>"Surah "+n+", verse "+v,bm_set:"Set bookmark",bm_rm:"Remove bookmark",cancel:"Cancel",
+bm_off:"Bookmark removed",bm_on:(n,v)=>"Bookmark saved: surah "+n+", verse "+v,bm_go:(n,v)=>"Bookmark: surah "+n+", verse "+v,bm_hint:"Tap a verse to set a bookmark",bm_lbl:(n,v)=>"Surah "+n+", verse "+v,bm_set:"Set bookmark",bm_rm:"Remove bookmark",cancel:"Cancel",tf_b:"tafsir",tf_a:"Tafsir as-Saadi",tf_t:(n,v)=>"Tafsir as-Saadi · "+n+":"+v,tf_rng:(a,b)=>"Commentary on verses "+a+"–"+b,tf_load:"Loading commentary…",tf_err:"No connection. The commentary will load once you are online, then it works offline too.",tf_none:"No separate commentary for this verse.",tf_src:"Tafsir as-Saadi, Russian translation by Elmir Kuliev",
 pn:{fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"},reload:"Updating…",tm_end:"Reading time is up",left:s=>s+" left",near:n=>" (nearest city: "+n+")",pick_city:"Choose a city",pt_for:c=>"Prayer times for: "+c,
 detecting:"Detecting…",geo_na:"Location is unavailable. Choose a city from the list.",myloc:"My location",geo_ok:"Location found, prayer times updated",geo_at:n=>"Location: "+n,geo_err:d=>"Could not detect location ("+(d?"access denied":"location unavailable")+"). Choose a city from the list.",
 sura_end:"End of surah",as_off:"Auto-scroll off",est:m=>"About "+m+" min left in this surah at this speed",scroll_off:"Scrolling is off",timer:m=>"Timer: "+m+" min",fs:v=>"Font size: "+v,
@@ -169,7 +172,7 @@ hint:"حجم الخط: قرّب أو باعد بين إصبعين. زر RU: ال
 pt_title:"مواقيت الصلاة",det:"تحديد موقعي",det_s:"تحديد",src_uq:"مصدر المواقيت: مكة (أم القرى)",src_mwl:"مصدر المواقيت: رابطة العالم الإسلامي",altest_s:"مثال",a_city:"المدينة",alset:"تنبيه بملء الشاشة",altest:"عرض مثال",close:"إغلاق",lang_l:"اللغة",share_l:"مشاركة التطبيق",sh_link:"رابط",sh_qr:"رمز QR",
 as_sub:"اختر مدة قراءة السورة الحالية:",min:n=>ad(n)+" د",as_sub2:"أو حرّك المؤشر من ٠ إلى ١٠. عند ٠ يتوقف التمرير.",a_spd:"سرعة التمرير التلقائي",al_title:"حان وقت الصلاة",ok:"حسنًا",
 pal:["أبيض","كريمي","نعناعي","سماوي","بني فاتح","رمادي","ليلي","أسود"],custom:"لون مخصص",juz:n=>"الجزء "+ad(n),juzEnd:n=>"نهاية الجزء "+ad(n),hru:(n,nm,c)=>"السورة "+ad(n)+" · آياتها "+ad(c),
-bm_off:"أُزيلت العلامة",bm_on:(n,v)=>"حُفظت العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_go:(n,v)=>"العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_hint:"اضغط على آية لوضع علامة",bm_lbl:(n,v)=>"سورة "+ad(n)+"، آية "+ad(v),bm_set:"وضع علامة",bm_rm:"إزالة العلامة",cancel:"إلغاء",
+bm_off:"أُزيلت العلامة",bm_on:(n,v)=>"حُفظت العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_go:(n,v)=>"العلامة: سورة "+ad(n)+"، آية "+ad(v),bm_hint:"اضغط على آية لوضع علامة",bm_lbl:(n,v)=>"سورة "+ad(n)+"، آية "+ad(v),bm_set:"وضع علامة",bm_rm:"إزالة العلامة",cancel:"إلغاء",tf_b:"تفسير",tf_a:"تفسير السعدي",tf_t:(n,v)=>"تفسير السعدي · "+ad(n)+":"+ad(v),tf_rng:(a,b)=>"تفسير الآيات "+ad(a)+"–"+ad(b),tf_load:"جارٍ تحميل التفسير…",tf_err:"لا يوجد اتصال. سيُحمَّل التفسير عند توفر الإنترنت، ثم يعمل دونه.",tf_none:"لا يوجد تفسير منفصل لهذه الآية.",tf_src:"تفسير السعدي، الترجمة الروسية لإلمير كولييف",
 pn:{fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"},reload:"جارٍ التحديث…",tm_end:"انتهى وقت القراءة",left:s=>"المتبقي "+s,near:n=>" (أقرب مدينة: "+n+")",pick_city:"اختر مدينة",pt_for:c=>"مواقيت الصلاة في: "+c,
 detecting:"جارٍ التحديد…",geo_na:"تحديد الموقع غير متاح. اختر مدينة من القائمة.",myloc:"موقعي",geo_ok:"تم تحديد الموقع وتحديث مواقيت الصلاة",geo_at:n=>"تم التحديد: "+n,geo_err:d=>"تعذّر تحديد الموقع ("+(d?"تم رفض الإذن":"الموقع غير متاح")+"). اختر مدينة من القائمة.",
 sura_end:"نهاية السورة",as_off:"تم إيقاف التمرير التلقائي",est:m=>"يتبقى في السورة نحو "+ad(m)+" د بهذه السرعة",scroll_off:"التمرير متوقف",timer:m=>"المؤقت: "+ad(m)+" د",fs:v=>"حجم الخط: "+ad(v),
@@ -279,7 +282,7 @@ function render(top){try{bmHide()}catch(e){}if(st.n!==lastN||top){lastN=st.n;apS
   $("sln").textContent=tx("surah",st.n)+" ▾";bmUi();$("sel").innerHTML=ks.map(n=>`<option value="${n}"${n===st.n?" selected":""}>${lang()==="ar"?ad(n):n}. ${nmL(n)}</option>`).join("");
   $("bis").textContent=(st.n===1||st.n===9)?"":(BH[st.n]||BIS);$("har").textContent=nm[1]?"سورة "+nm[1]:"";$("hru").textContent=tx("hru",st.n,nmL(st.n),v.length);
   const mk=k=>st.mark&&st.mark.n===st.n&&st.mark.v===k?" mark":"";const tm=st.tr===true?1:(+st.tr||0);$("text").className="t"+(tm?" tl":"")+(tm===2?" tl2":"");$("trb").classList.toggle("on",!!tm);
-  $("text").innerHTML=tm?v.map((x,k)=>`${jzDiv(st.n,k)}<div class="v vb${mk(k)}" data-i="${k}"><div class="va">${x}&nbsp;<i class="vn">۝${ad(k+1)}</i></div>${tm===2?`<div class="vtr">${RTL(x,st.n,k+1)}</div>`:""}<div class="vt">${TR[st.n][k]}</div></div>`).join(""):v.map((x,k)=>`${jzDiv(st.n,k)}<span class="v${mk(k)}" data-i="${k}">${x}&nbsp;<i class="vn">۝${ad(k+1)}</i></span>`).join(" ");
+  $("text").innerHTML=tm?v.map((x,k)=>`${jzDiv(st.n,k)}<div class="v vb${mk(k)}" data-i="${k}"><div class="va">${x}&nbsp;<i class="vn">۝${ad(k+1)}</i></div>${tm===2?`<div class="vtr">${RTL(x,st.n,k+1)}</div>`:""}<div class="vt">${TR[st.n][k]}<button class="tfb" data-k="${k}" aria-label="${tx("tf_a")}">${tx("tf_b")}</button></div></div>`).join(""):v.map((x,k)=>`${jzDiv(st.n,k)}<span class="v${mk(k)}" data-i="${k}">${x}&nbsp;<i class="vn">۝${ad(k+1)}</i></span>`).join(" ");
   $("prev").disabled=i<=0;$("next").disabled=i>=ks.length-1;
   $("palbox").innerHTML=PAL.map((p,pi)=>`<button class="sw${st.bg===p[0]?" sel":""}" style="background:${p[0]}" aria-label="${tx("pal")[pi]}" data-c="${p[0]}"></button>`).join("")+`<input type="color" id="cust" value="${st.bg}" aria-label="${tx("custom")}" style="width:44px;height:44px;border:0;padding:0;background:none">`;
   $("cust").oninput=e=>{st.bg=e.target.value;save();theme()};
@@ -298,7 +301,7 @@ let bmSel=null,bmTm=0;
 function bmHide(){clearTimeout(bmTm);if(bmSel&&bmSel.el)bmSel.el.classList.remove("vsel");bmSel=null;$("bmbar").hidden=true}
 function bmAsk(el,k){bmHide();bmSel={el,k,n:st.n};el.classList.add("vsel");const has=st.mark&&st.mark.n===st.n&&st.mark.v===k;
  $("bmt").textContent=tx("bm_lbl",st.n,k+1);$("bmo").textContent=tx(has?"bm_rm":"bm_set");$("bmc").textContent=tx("cancel");$("bmbar").hidden=false;bmTm=setTimeout(bmHide,6000)}
-$("text").onclick=e=>{const s=e.target.closest(".v");if(!s){bmHide();return}const k=+s.dataset.i;if(bmSel&&bmSel.el===s){bmHide();return}bmAsk(s,k)};
+$("text").onclick=e=>{const tb=e.target.closest(".tfb");if(tb){e.stopPropagation();bmHide();tfOpen(+tb.dataset.k);return}const s=e.target.closest(".v");if(!s){bmHide();return}const k=+s.dataset.i;if(bmSel&&bmSel.el===s){bmHide();return}bmAsk(s,k)};
 $("bmc").onclick=bmHide;
 $("bmo").onclick=()=>{if(!bmSel)return;const{k,n}=bmSel,rm=st.mark&&st.mark.n===n&&st.mark.v===k;st.mark=rm?null:{n,v:k};bmHide();toast(rm?tx("bm_off"):tx("bm_on",n,k+1));render()};
 const CITIES=[["Москва",55.7558,37.6173,"Europe/Moscow"],["Санкт-Петербург",59.9343,30.3351,"Europe/Moscow"],["Казань",55.7887,49.1221,"Europe/Moscow"],["Махачкала",42.9849,47.5047,"Europe/Moscow"],["Грозный",43.318,45.6949,"Europe/Moscow"],["Нальчик",43.4981,43.6189,"Europe/Moscow"],["Уфа",54.7388,55.9721,"Asia/Yekaterinburg"],["Екатеринбург",56.8389,60.6057,"Asia/Yekaterinburg"],["Новосибирск",55.0084,82.9357,"Asia/Novosibirsk"],["Ташкент",41.2995,69.2401,"Asia/Tashkent"],["Алматы",43.222,76.8512,"Asia/Almaty"],["Баку",40.4093,49.8671,"Asia/Baku"],["Стамбул",41.0082,28.9784,"Europe/Istanbul"],["Каир",30.0444,31.2357,"Africa/Cairo"],["Дубай",25.2048,55.2708,"Asia/Dubai"],["Мекка",21.3891,39.8579,"Asia/Riyadh"],["Медина",24.4709,39.6122,"Asia/Riyadh"],["Лондон",51.5072,-0.1276,"Europe/London"],["Берлин",52.52,13.405,"Europe/Berlin"]];
@@ -332,10 +335,10 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261214191000";
+const BUILD="20261214193000";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
-const updBlocked=()=>document.hidden||ap||["bmbar","sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
+const updBlocked=()=>document.hidden||ap||["tfbg","bmbar","sbg","asbg","qrbg","insbg","lpbg","alrt"].some(i=>$(i)&&!$(i).hidden);
 async function updApply(){if(updBlocked())return;updReady=false;try{savePos()}catch(e){}try{save()}catch(e){}toast(tx("reload"));location.reload()}
 async function chkUpd(){if(updReady){updApply();return}if(updBusy||!/github\.io$/.test(location.hostname))return;updBusy=true;
  try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===BUILD)return;
@@ -396,6 +399,25 @@ const IB=f=>'<svg class="ic" viewBox="0 0 24 24" fill="'+(f?"currentColor":"none
 function bmUi(){$("bmb").innerHTML=IB(!!st.mark)}
 function apResync(){if(ap){mainEl.style.transform="";apPos=scrollY;apBase=scrollY;apT=0}}
 $("bmb").onclick=()=>{if(!st.mark){toast(tx("bm_hint"));return}const m=st.mark;if(m.n!==st.n){st.n=m.n;render(1)}const el=document.querySelector('.v[data-i="'+m.v+'"]');if(el){el.scrollIntoView({block:"center"});apResync();savePos();toast(tx("bm_go",m.n,m.v+1))}};
+/* 14.12.2026: тафсир ас-Саади (перевод Э. Кулиева) — кнопка «тафсир» у перевода аята. Текст книги грузится по суре
+   с jsDelivr / GitHub (набор tafsir-as-saadi-russian, где у каждого аята есть его номер — сверено, не сбито), режется на части
+   по номерам аятов «(6)», «(8—9)», убираются переносы «качест- вом»; результат хранится на телефоне и потом работает без интернета. */
+const TFU=n=>["https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/tafsir-as-saadi-russian/"+n+".json","https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/tafsir-as-saadi-russian/"+n+".json"];
+const tfMem={};
+function tfParse(j){const M=/(?:^|\n)\s*\((\d+)(?:\s*[—–-]\s*(\d+))?\)\s*/g;
+ return j.map(x=>{const k=+x.ayah,t=String(x.text||"");let com=t.includes("\n\n")?t.slice(t.indexOf("\n\n")+2):t;
+  com=com.replace(/([а-яёa-z])-\s+([а-яёa-z])/gi,"$1$2").replace(/ /g," ");
+  const ms=[...com.matchAll(M)];for(let q=0;q<ms.length;q++){const a=+ms[q][1],b=+(ms[q][2]||a);if(a<=k&&k<=b){const e=q+1<ms.length?ms[q+1].index:com.length;return{t:com.slice(ms[q].index+ms[q][0].length,e).trim(),a,b}}}
+  const g=[...t.slice(0,t.indexOf("\n\n")>0?t.indexOf("\n\n"):0).matchAll(/\((\d+)\)/g)].map(m=>+m[1]);
+  return{t:com.replace(M,m=>"\n"+m.trim()+" ").trim(),a:g.length?Math.min(...g):k,b:g.length?Math.max(...g):k}})}
+async function tfLoad(n){if(tfMem[n])return tfMem[n];let c=null;try{c=await caches.open("quran-tafsir");const h=await c.match("saadi-"+n);if(h){tfMem[n]=await h.json();return tfMem[n]}}catch(e){}
+ for(const u of TFU(n)){try{const r=await fetch(u);if(!r.ok)continue;const a=tfParse(await r.json());tfMem[n]=a;try{c&&await c.put("saadi-"+n,new Response(JSON.stringify(a),{headers:{"Content-Type":"application/json"}}))}catch(e){}return a}catch(e){}}
+ throw new Error("net")}
+async function tfOpen(k){const n=st.n;$("tft").textContent=tx("tf_t",n,k+1);$("tfr").textContent="";$("tfx").textContent=tx("close");$("tfs").textContent=tx("tf_src");$("tfbg").hidden=false;$("tfbody").scrollTop=0;
+ $("tfbody").textContent=tx("tf_load");
+ try{const a=await tfLoad(n);if(st.n!==n||$("tfbg").hidden)return;const e=a[k]||{t:""};
+  $("tfr").textContent=e.a!==e.b?tx("tf_rng",e.a,e.b):"";$("tfbody").textContent=e.t||tx("tf_none")}catch(err){$("tfbody").textContent=tx("tf_err")}}
+$("tfx").onclick=()=>{$("tfbg").hidden=true};$("tfbg").onclick=e=>{if(e.target===$("tfbg"))$("tfbg").hidden=true};
 /* 11.12.2026: место запоминаем точно — аят и сдвиг внутри него (длинный аят больше не отбрасывает к своему началу) */
 const PREF=100;function savePos(){for(const e of document.querySelectorAll(".v")){const r=e.getBoundingClientRect();if(r.bottom>PREF){st.pos={n:st.n,v:+e.dataset.i,o:Math.round(PREF-r.top),f:st.fs};save();return}}}
 let spT=0,rsUntil=0;addEventListener("scroll",()=>{clearTimeout(spT);if(Date.now()<rsUntil)return;spT=setTimeout(savePos,350)},{passive:true});
@@ -475,7 +497,7 @@ function setLang(l){st.lang=l;st.langSet=1;save();applyLang()}
 function applyLang(){const l=lang(),rtl=l==="ar";document.documentElement.lang=l;document.title=tx("title");
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tx(e.dataset.t));document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",tx(e.dataset.ta)));
  $("tmr").title=tx("tmr_t");$("hint").innerHTML=tx("hint");
- document.querySelectorAll(".sheet,.hint,#alrt,#bmbar").forEach(e=>e.dir=rtl?"rtl":"ltr");
+ document.querySelectorAll(".sheet:not(.tfs),.hint,#alrt,#bmbar").forEach(e=>e.dir=rtl?"rtl":"ltr");
  document.querySelectorAll("#asbg .tp button").forEach(b=>b.textContent=tx("min",+b.dataset.m));
  document.querySelectorAll("#lseg [data-l],#lpbg [data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
  if(!$("insbg").hidden)insUi();if(!$("sbg").hidden)locUi();render();tickP()}
