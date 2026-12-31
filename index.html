@@ -336,7 +336,7 @@ function showAlert(k,t){const g=AG[k];$("alrt").style.background="linear-gradien
  $("at").textContent=hm;$("alrt").hidden=false;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  clearTimeout(alT);alT=setTimeout(()=>{$("alrt").hidden=true},300000)}
 function chkAlert(){if(st.al===false)return;const ms=ptimes(new Date()),n=Date.now();for(const k of PL){const key=new Date(ms[k]).toDateString()+k;if(n>=ms[k]&&n<ms[k]+180000&&st.lastAl!==key){st.lastAl=key;save();showAlert(k,ms[k]);break}}}
-const BUILD="20261214213500";
+const BUILD="20261231150000";
 /* автообновление: каждые 30 сек сверяем version.txt; если на GitHub новая версия — кладём её в память и перезагружаем (не во время автопрокрутки и не при открытом окне) */
 let updBusy=false,updReady=false;
 /* 14.12.2026: обновление не перезагружает страницу, пока человек листает или трогает экран (ждёт 8 сек тишины) — иначе текст «дёргается» */
@@ -346,7 +346,7 @@ async function updApply(){if(updBlocked())return;updReady=false;try{savePos()}ca
 async function chkUpd(){if(updReady){updApply();return}if(updBusy||!/github\.io$/.test(location.hostname))return;updBusy=true;
  try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===BUILD)return;
   const p=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(!p.ok)return;const b=await p.blob();if(!(await b.text()).includes('BUILD="'+v+'"'))return;
-  if(window.caches){const base=new URL("./",location.href).href;for(const k of await caches.keys()){if(!k.startsWith("quran-"))continue;const c=await caches.open(k),h={headers:{"Content-Type":"text/html; charset=utf-8"}};await c.put(base,new Response(b,h));await c.put(base+"index.html",new Response(b,h))}}
+  if(window.caches){const base=new URL("./",location.href).href;for(const k of await caches.keys()){if(!k.startsWith("quran-")||k==="quran-tafsir")continue;const c=await caches.open(k),h={headers:{"Content-Type":"text/html; charset=utf-8"}};await c.put(base,new Response(b,h));await c.put(base+"index.html",new Response(b,h))}}
   updReady=true;updApply()}catch(e){}finally{updBusy=false}}
 setInterval(chkUpd,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(chkUpd,1500)});
 $("ax").onclick=()=>{$("alrt").hidden=true;clearTimeout(alT)};
@@ -413,9 +413,23 @@ function tfParse(j){const M=/(?:^|\n)\s*\((\d+)(?:\s*[—–-]\s*(\d+))?\)\s*/g;
   const ms=[...com.matchAll(M)];for(let q=0;q<ms.length;q++){const a=+ms[q][1],b=+(ms[q][2]||a);if(a<=k&&k<=b){const e=q+1<ms.length?ms[q+1].index:com.length;return{t:com.slice(ms[q].index+ms[q][0].length,e).trim(),a,b}}}
   const g=[...t.slice(0,t.indexOf("\n\n")>0?t.indexOf("\n\n"):0).matchAll(/\((\d+)\)/g)].map(m=>+m[1]);
   return{t:com.replace(M,m=>"\n"+m.trim()+" ").trim(),a:g.length?Math.min(...g):k,b:g.length?Math.max(...g):k}})}
+/* 31.12.2026: тафсир лежит в самом приложении (папка tafsir/, 114 файлов, ~2 МБ в сжатом виде) — грузится с того же адреса,
+   что и Коран (быстро и без VPN), хранится в памяти телефона в «quran-tafsir»; весь тафсир тихо докачивается в фоне — потом работает без интернета. */
+function tfExp(o){return o.m.map(x=>({t:o.t[x[0]],a:x[1],b:x[2]}))}
+async function tfNet(n){try{const r=await fetch("tafsir/"+n+".json?nc=1");if(r.ok)return tfExp(await r.json())}catch(e){}
+ for(const u of TFU(n)){try{const r=await fetch(u);if(r.ok)return tfParse(await r.json())}catch(e){}}return null}
 async function tfLoad(n){if(tfMem[n])return tfMem[n];let c=null;try{c=await caches.open("quran-tafsir");const h=await c.match("saadi-"+n);if(h){tfMem[n]=await h.json();return tfMem[n]}}catch(e){}
- for(const u of TFU(n)){try{const r=await fetch(u);if(!r.ok)continue;const a=tfParse(await r.json());tfMem[n]=a;try{c&&await c.put("saadi-"+n,new Response(JSON.stringify(a),{headers:{"Content-Type":"application/json"}}))}catch(e){}return a}catch(e){}}
- throw new Error("net")}
+ const a=await tfNet(n);if(!a)throw new Error("net");tfMem[n]=a;
+ try{c&&await c.put("saadi-"+n,new Response(JSON.stringify(a),{headers:{"Content-Type":"application/json"}}))}catch(e){}return a}
+let tfPreOn=false;
+async function tfPre(){if(tfPreOn||!window.caches||!navigator.onLine)return;tfPreOn=true;
+ try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  const c=await caches.open("quran-tafsir");
+  for(let n=1;n<=114;n++){if(!navigator.onLine)break;if(await c.match("saadi-"+n))continue;
+   while(document.hidden||Date.now()-lastAct<3000)await new Promise(r=>setTimeout(r,2000));
+   const a=await tfNet(n);if(!a)break;try{await c.put("saadi-"+n,new Response(JSON.stringify(a),{headers:{"Content-Type":"application/json"}}))}catch(e){break}
+   await new Promise(r=>setTimeout(r,300))}}catch(e){}finally{tfPreOn=false}}
+setTimeout(tfPre,12000);addEventListener("online",()=>setTimeout(tfPre,5000));
 async function tfOpen(k){const n=st.n;$("tft").textContent=tx("tf_t",n,k+1);$("tfr").textContent="";$("tfx").textContent=tx("close");$("tfs").textContent=tx("tf_src");$("tfbg").hidden=false;$("tfbody").scrollTop=0;
  $("tfbody").textContent=tx("tf_load");
  try{const a=await tfLoad(n);if(st.n!==n||$("tfbg").hidden)return;const e=a[k]||{t:""};
